@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Minesweeper, free and ad-free · Free Period by antibrand</title>
+<meta name="description" content="A new minesweeper field every day, plus classic beginner, intermediate and expert boards. No ads, no login.">
+<meta name="theme-color" content="#f5f2e9">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<style>
+.ms-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 14px; }
+.ms-count { font-size: .9rem; color: var(--muted); }
+.ms-count b { color: var(--text); font-size: 1.05rem; }
+.ms-scroll { overflow-x: auto; padding-bottom: 8px; }
+#board {
+  --cell: min(40px, calc((100vw - 70px) / var(--w)));
+  display: grid; grid-template-columns: repeat(var(--w), var(--cell)); width: max-content;
+  background: #fffdf6; border: 2.5px solid var(--text); border-radius: 3px; box-shadow: 0 18px 40px -26px rgba(0,0,0,.45);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-touch-callout: none;
+}
+@media (min-width: 861px) { #board { --cell: min(38px, calc((100vw - 200px) / var(--w)), calc((100vh - 260px) / var(--h))); } }
+.m {
+  width: var(--cell); height: var(--cell); border: 0; padding: 0; margin: 0; cursor: pointer;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  /* unopened squares are pencil-shaded */
+  background:
+    repeating-linear-gradient(-45deg, rgba(93,91,99,.16) 0 1.5px, transparent 1.5px 5px),
+    var(--paper-2);
+  font-family: var(--mono); font-weight: 700; font-size: calc(var(--cell) * .48);
+  display: grid; place-items: center; position: relative;
+}
+.m:hover:not(.o) { background-color: #e3ddcc; }
+.m.o { background: #fffdf6; cursor: default; }
+.m.n1 { color: #2f49c4; } .m.n2 { color: #2d8a5a; } .m.n3 { color: #cf3b32; } .m.n4 { color: #23308a; }
+.m.n5 { color: #8a3a1f; } .m.n6 { color: #1f7f86; } .m.n7 { color: #1c1b20; } .m.n8 { color: #6a6872; }
+.m.f::after { content: ''; position: absolute; left: 32%; top: 20%; width: 0; height: 0; border-left: calc(var(--cell)*.36) solid var(--bad); border-top: calc(var(--cell)*.16) solid transparent; border-bottom: calc(var(--cell)*.16) solid transparent; }
+.m.f::before { content: ''; position: absolute; left: 30%; top: 20%; width: 2px; height: 58%; background: var(--text); }
+.m.x::after, .m.boom::after { content: ''; position: absolute; inset: 24%; border-radius: 50% 45% 55% 48%; background: var(--ink); box-shadow: 0 0 0 2px rgba(35,48,138,.18); }
+.m.boom { background: var(--bad) !important; }
+.m.boom::after { background: #1c1b20; }
+.m.wrong::before { background: transparent; }
+.m.wrong::after { border: 0; content: '×'; color: var(--bad); font-size: calc(var(--cell)*.7); left: auto; top: auto; position: static; }
+#board.won { animation: nod .6s ease; }
+@keyframes nod { 40% { transform: rotate(-.6deg) scale(1.01); } }
+</style>
+</head>
+<body>
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <div class="fp-game__meta"><span id="clock" class="fp-clock">0:00</span></div>
+  </header>
+  <div class="fp-game__head">
+    <div>
+      <p class="fp-hand" id="sub">Today’s field.</p>
+      <h1 id="title">Minesweeper</h1>
+    </div>
+    <div class="fp-tabs" role="group" aria-label="Board">
+      <a class="fp-btn fp-btn--sm" data-mode="daily" href="?">Daily</a>
+      <a class="fp-btn fp-btn--sm" data-mode="beginner" href="?mode=beginner">Beginner</a>
+      <a class="fp-btn fp-btn--sm" data-mode="intermediate" href="?mode=intermediate">Intermediate</a>
+      <a class="fp-btn fp-btn--sm" data-mode="expert" href="?mode=expert">Expert</a>
+    </div>
+  </div>
+  <div class="ms-bar">
+    <span class="ms-count">Mines left <b id="left">0</b></span>
+    <button class="fp-btn fp-btn--sm" id="flagmode" aria-pressed="false">Flag mode (F)</button>
+    <button class="fp-btn fp-btn--sm" id="new">New board</button>
+  </div>
+  <div class="ms-scroll"><div id="board" aria-label="Minefield"></div></div>
+  <details class="fp-howto">
+    <summary>How to play</summary>
+    <ul>
+      <li>Each number says how many mines touch that square. Open everything that isn’t a mine.</li>
+      <li>Click to open. Right-click, Shift-click or long-press to plant a flag.</li>
+      <li>Click a number whose mines are all flagged to open the rest of its neighbors in one go.</li>
+      <li>On a phone, Flag mode swaps tap and long-press.</li>
+    </ul>
+  </details>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="mines.js"></script>
+</body>
+</html>

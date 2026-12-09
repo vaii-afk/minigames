@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Period by antibrand: free daily puzzles and nostalgic games, no ads</title>
+<meta name="description" content="A daily sudoku, minesweeper and mini crossword, plus a bike brawler and a stepwell platformer. Free, no ads, no login.">
+<meta property="og:title" content="Free Period by antibrand">
+<meta property="og:description" content="The games from the back of the computer lab. Free, no ads, no login.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f2e9">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/arcade.css">
+<style>
+.hero { padding: 40px 0 56px; position: relative; }
+.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(4rem, 14vw, 10rem); line-height: .86; letter-spacing: -0.02em; margin: 14px 0 26px; }
+.hero h1 i { font-style: italic; color: var(--ink); }
+.hero p.lede { max-width: 31em; font-size: 1.02rem; color: var(--muted); margin: 0; }
+.hero .stamp {
+  position: absolute; right: 0; top: 56px; transform: rotate(8deg); border: 2px solid var(--margin); color: var(--margin);
+  font-family: var(--mono); font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; opacity: .85;
+}
+@media (max-width: 760px) { .hero .stamp { position: static; display: inline-block; margin-top: 22px; transform: rotate(-3deg); } }
+
+section { padding: 30px 0 46px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; border-bottom: 1.5px solid var(--text); padding-bottom: 10px; margin-bottom: 22px; }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; line-height: 1; }
+
+.today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 860px) { .today { grid-template-columns: 1fr; } }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 10px; text-decoration: none; padding: 20px 20px 18px;
+  background: #fffdf6; border: 1.5px solid var(--text); border-radius: 10px; min-height: 240px;
+  box-shadow: 4px 4px 0 var(--text); transition: transform .12s ease, box-shadow .12s ease;
+}
+.card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--text); }
+.card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--text); }
+.card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; margin: 0; line-height: 1; }
+.card p { margin: 0; color: var(--muted); font-size: .88rem; }
+.card .art { height: 92px; margin: 0 0 4px; }
+.card .art svg { height: 100%; width: auto; display: block; }
+.card .status { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
+.card .go { font-weight: 700; }
+.card.done .go { color: var(--ok); }
+.card .tick { position: absolute; top: 14px; right: 16px; font-family: var(--hand); color: var(--ok); font-size: 1.6rem; transform: rotate(-8deg); display: none; }
+.card.done .tick { display: block; }
+
+.cab { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .cab { grid-template-columns: 1fr; } }
+.cab .card { min-height: 300px; color: #fff; border-color: var(--text); overflow: hidden; }
+.cab .card p { color: rgba(255,255,255,.78); }
+.cab .card .art { position: absolute; inset: 0; height: auto; margin: 0; z-index: 0; }
+.cab .card .art svg { width: 100%; height: 100%; }
+.cab .card > *:not(.art) { position: relative; z-index: 1; }
+.cab .card h3 { font-size: 2.6rem; }
+.cab .card .status { color: #fff; }
+.cab .stepwell { background: #2a1a3a; }
+.cab .ghat { background: #13352b; }
+
+.soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 860px) { .soon { grid-template-columns: 1fr 1fr; } }
+.soon div { border: 1.5px dashed var(--pencil); border-radius: 10px; padding: 14px; min-height: 120px; }
+.soon b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; display: block; margin-bottom: 4px; }
+.soon span { font-size: .8rem; color: var(--muted); }
+
+.greats { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 40px; }
+@media (max-width: 760px) { .greats { columns: 1; } }
+.greats li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
+.greats a { font-weight: 700; white-space: nowrap; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.greats span { color: var(--muted); font-size: .86rem; }
+
+.foot { padding: 30px 0 60px; color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; border-top: 1.5px solid var(--text); }
+.streaks { font-size: .82rem; color: var(--muted); }
+.streaks b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="fp-wrap">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <b>Free Period</b></nav>
+    <span class="fp-label" id="date"></span>
+  </header>
+
+  <div class="hero">
+    <p class="fp-hand">teacher’s absent. nobody’s checking.</p>
+    <h1>Free <i>Period</i></h1>
+    <p class="lede">The games from the back of the computer lab, all on one page again. They’re free, they’ll stay free and nothing here will make you watch a video to unlock the next level.</p>
+    <span class="stamp">No ads · No login</span>
+  </div>
+
+  <section aria-labelledby="t-today">
+    <div class="sec-head">
+      <h2 id="t-today">Today’s three</h2>
+      <span class="streaks" id="streaks">Same boards for everyone. New ones at midnight, India time.</span>
+    </div>
+    <div class="today">
+      <a class="card" href="mini/" data-game="mini">
+        <span class="tick">done ✓</span>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="#fffdf6" stroke="#1c1b20" stroke-width="2"><rect x="2" y="2" width="96" height="96"/></g><g fill="#1c1b20"><rect x="2" y="2" width="19" height="19"/><rect x="79" y="79" width="19" height="19"/></g><g stroke="#1c1b20" stroke-width="1"><path d="M21 2v96M40 2v96M59 2v96M79 2v96M2 21h96M2 40h96M2 59h96M2 79h96"/></g><rect x="21" y="40" width="77" height="19" fill="#ffe36b" opacity=".7"/><text x="27" y="55" font-family="Kalam" font-size="15" fill="#23308a">N</text><text x="46" y="55" font-family="Kalam" font-size="15" fill="#23308a">O</text><text x="65" y="55" font-family="Kalam" font-size="15" fill="#23308a">D</text></svg></div>
+        <h3>The Mini</h3>
+        <p>A five-by-five crossword with clues that know what a mess hall is.</p>
+        <div class="status"><span class="go">Play →</span><span data-meta>~3 min</span></div>
+      </a>
+      <a class="card" href="sudoku/" data-game="sudoku">
+        <span class="tick">done ✓</span>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" fill="#fffdf6" stroke="#1c1b20" stroke-width="3"/><g stroke="#1c1b20" stroke-width="1" opacity=".35"><path d="M12.7 2v96M23.3 2v96M44.7 2v96M55.3 2v96M76.7 2v96M87.3 2v96M2 12.7h96M2 23.3h96M2 44.7h96M2 55.3h96M2 76.7h96M2 87.3h96"/></g><g stroke="#1c1b20" stroke-width="2"><path d="M34 2v96M66 2v96M2 34h96M2 66h96"/></g><g font-family="JetBrains Mono" font-size="9" fill="#1c1b20"><text x="5" y="11">5</text><text x="26" y="21">3</text><text x="48" y="43">7</text><text x="69" y="64">1</text><text x="80" y="96">9</text><text x="15" y="75">2</text></g><g font-family="Kalam" font-size="10" fill="#23308a"><text x="58" y="21">8</text><text x="36" y="86">4</text></g></svg></div>
+        <h3>Sudoku</h3>
+        <p>One a day at medium. Pencil marks, undo and no judgment.</p>
+        <div class="status"><span class="go">Play →</span><span data-meta>~12 min</span></div>
+      </a>
+      <a class="card" href="minesweeper/" data-game="mines">
+        <span class="tick">done ✓</span>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ece7da"/><path d="M0 0v6" stroke="#5d5b63" stroke-width="1.4" opacity=".35"/></pattern></defs><rect x="2" y="2" width="96" height="96" fill="url(#h)" stroke="#1c1b20" stroke-width="3"/><path d="M2 2h58v38h-20v20h-38z" fill="#fffdf6"/><g stroke="#1c1b20" stroke-width="1" opacity=".3"><path d="M21 2v96M40 2v96M60 2v96M79 2v96M2 21h96M2 40h96M2 60h96M2 79h96"/></g><g font-family="JetBrains Mono" font-weight="700" font-size="13"><text x="46" y="16" fill="#2f49c4">1</text><text x="46" y="35" fill="#2d8a5a">2</text><text x="26" y="54" fill="#2f49c4">1</text><text x="7" y="54" fill="#2f49c4">1</text></g><path d="M66 46v12" stroke="#1c1b20" stroke-width="1.6"/><path d="M66 46l9 3.5-9 3.5z" fill="#cf3b32"/><circle cx="50" cy="69" r="5.5" fill="#23308a"/></svg></div>
+        <h3>Minesweeper</h3>
+        <p>A fresh field daily. We open the first square so nobody loses on turn one.</p>
+        <div class="status"><span class="go">Play →</span><span data-meta>~4 min</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-cab">
+    <div class="sec-head">
+      <h2 id="t-cab">The cabinet</h2>
+      <span class="streaks">Bigger games. Keyboard or touch.</span>
+    </div>
+    <div class="cab">
+      <a class="card stepwell" href="stepwell/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2550"/><stop offset="1" stop-color="#d9854a"/></linearGradient></defs><rect width="400" height="300" fill="url(#sw)"/><g fill="#1f1330" opacity=".85"><path d="M0 300V250h60v-30h60v-30h60v-30h40v30h60v30h60v30h60v50z"/><path d="M180 160v-40h40v40" /></g><rect x="0" y="268" width="400" height="32" fill="#4fa3b8" opacity=".55"/><g stroke="#1f1330" stroke-width="5" stroke-linecap="round" fill="none"><path d="M205 118l-6 16M205 118l8 14M205 104v14M205 108l-10 6M205 108l10-8"/></g><circle cx="205" cy="98" r="6" fill="#1f1330"/></svg></div>
+        <span class="fp-hand" style="color:#ffd9a8">the water’s coming up</span>
+        <h3>Stepwell</h3>
+        <p>Climb out of a flooding stepwell before it fills. Ledges, loose stones, blades and guards who fence for a living.</p>
+        <div class="status"><span class="go">Play →</span><span>Platformer</span></div>
+      </a>
+      <a class="card ghat" href="ghatroad/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#2b5d4a"/><path d="M0 150q100-60 200-20t200-30v200H0z" fill="#1d4637"/><path d="M190 150h20l120 150H70z" fill="#3b3b40"/><path d="M199 150h2l14 150h-30z" fill="#e8d36a" opacity=".8"/><g fill="#13352b"><circle cx="40" cy="160" r="30"/><circle cx="360" cy="170" r="36"/></g><g transform="translate(185 215)"><rect x="-6" y="0" width="42" height="12" rx="6" fill="#ff7448"/><circle cx="0" cy="18" r="9" fill="#111"/><circle cx="32" cy="18" r="9" fill="#111"/><path d="M10 0l6-22h8l-2 22" fill="#111"/><circle cx="21" cy="-27" r="6" fill="#ffd400"/></g></svg></div>
+        <span class="fp-hand" style="color:#c9f2d8">kick first, apologize never</span>
+        <h3>Ghat Road</h3>
+        <p>A monsoon bike race down the hairpins. Elbow rivals into the ditch, dodge trucks, outrun the highway patrol.</p>
+        <div class="status"><span class="go">Play →</span><span>Racing brawler</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-soon">
+    <div class="sec-head"><h2 id="t-soon">In the works</h2><span class="streaks">Want one sooner? Write to hello@antibrand.in</span></div>
+    <div class="soon">
+      <div><b>Paddle</b><span>Table tennis for two people sharing one keyboard and a grudge.</span></div>
+      <div><b>Snake</b><span>On a green screen the size of your dad’s old phone.</span></div>
+      <div><b>Seven Tiles</b><span>A word game with a rack, a board and bonus squares. Our own rules.</span></div>
+      <div><b>Solitaire</b><span>For the cyber cafe hour you paid for and didn’t use.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-greats">
+    <div class="sec-head"><h2 id="t-greats">The greats, elsewhere</h2><span class="streaks">Not ours. Worth your morning anyway.</span></div>
+    <ul class="greats">
+      <li><a href="https://www.nytimes.com/games/wordle/index.html" rel="noopener" target="_blank">Wordle</a><span>Six guesses. Still the best three minutes on the internet.</span></li>
+      <li><a href="https://www.nytimes.com/games/connections" rel="noopener" target="_blank">Connections</a><span>Four groups of four and one red herring you will fall for.</span></li>
+      <li><a href="https://www.chess.com/puzzles" rel="noopener" target="_blank">Chess puzzles</a><span>Find mate in two before your tea gets cold.</span></li>
+      <li><a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/" rel="noopener" target="_blank">Simon Tatham’s puzzles</a><span>Forty logic puzzles from 2004 that never needed updating.</span></li>
+      <li><a href="https://www.geoguessr.com/" rel="noopener" target="_blank">GeoGuessr</a><span>Dropped somewhere on Earth. Read the number plates.</span></li>
+      <li><a href="https://neal.fun/" rel="noopener" target="_blank">neal.fun</a><span>An afternoon of small, strange and very good ideas.</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>Made by <a href="/">antibrand</a>. No ads and no trackers.</span>
+    <span>Scores and streaks live in your browser. Clear it and they go too.</span>
+  </footer>
+</div>
+<script src="assets/arcade.js"></script>
+<script>
+(function () {
+  const d = new Date(Date.now() + 5.5 * 3600e3);
+  document.getElementById('date').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  let doneCount = 0, best = 0;
+  document.querySelectorAll('[data-game]').forEach(card => {
+    const g = card.dataset.game, r = FP.doneToday(g), s = FP.streak(g);
+    best = Math.max(best, s);
+    if (r) {
+      doneCount++;
+      card.classList.add('done');
+      card.querySelector('.go').textContent = 'Done in ' + FP.fmtTime(r.time);
+      card.querySelector('[data-meta]').textContent = s > 1 ? s + '-day streak' : 'see it again →';
+    } else if (s) card.querySelector('[data-meta]').textContent = s + '-day streak, keep it';
+  });
+  if (doneCount === 3) document.getElementById('streaks').textContent = 'All three done. Go outside. Or don’t.';
+  else if (doneCount) document.getElementById('streaks').textContent = doneCount + ' of 3 done today. New boards at midnight, India time.';
+})();
+</script>
+</body>
+</html>

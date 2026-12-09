@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mini, a free daily crossword · Free Period by antibrand</title>
+<meta name="description" content="A five-by-five crossword every day, with clues written by people who grew up here. Free, no ads, no login.">
+<meta name="theme-color" content="#f5f2e9">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<style>
+.mx { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 40px; align-items: start; }
+@media (max-width: 860px) { .mx { grid-template-columns: 1fr; gap: 16px; } }
+#board {
+  display: grid; grid-template-columns: repeat(5, 1fr); aspect-ratio: 1; width: 100%; max-width: 420px;
+  border: 2.5px solid var(--text); background: var(--text); gap: 1px; border-radius: 3px;
+  box-shadow: 0 18px 40px -26px rgba(0,0,0,.45); user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.sq { position: relative; background: #fffdf6; display: grid; place-items: center; cursor: pointer; }
+.sq.blk { background: var(--text); cursor: default;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 7px); }
+.sq small { position: absolute; top: 3px; left: 5px; font-size: clamp(.6rem, 2.4vw, .8rem); color: var(--muted); font-family: var(--mono); }
+.sq b { font-family: var(--hand); font-weight: 700; color: var(--ink); font-size: clamp(1.8rem, 9vw, 2.7rem); line-height: 1; margin-top: 8%; }
+.sq.word { background: #dfe7f7; }
+.sq.cur { background: var(--hi); }
+.sq.wrong b { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 3px; }
+#board.win .sq:not(.blk) { animation: pop .6s ease both; }
+#board.win .sq:nth-child(even) { animation-delay: .08s; }
+@keyframes pop { 50% { background: var(--hi); transform: scale(.94); } }
+
+#bar { display: flex; align-items: stretch; gap: 0; max-width: 420px; margin-top: 12px; background: #dfe7f7; border-radius: 8px; cursor: pointer; min-height: 56px; }
+#bar button { border: 0; background: none; padding: 0 14px; font-size: 1.2rem; cursor: pointer; }
+#bar div { flex: 1; display: flex; gap: 10px; align-items: center; padding: 8px 2px; font-size: .95rem; line-height: 1.3; }
+#barnum { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 560px) { .clues { grid-template-columns: 1fr; gap: 10px; } }
+.clues h3 { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 8px; border-bottom: 1.5px solid var(--text); padding-bottom: 6px; }
+.clues ol { list-style: none; margin: 0; padding: 0; }
+.clues li { display: flex; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; line-height: 1.4; font-size: .92rem; }
+.clues li b { min-width: 1.2em; }
+.clues li.on { background: #dfe7f7; }
+.clues li.filled span { color: var(--muted); }
+.mx .fp-tools { margin-top: 18px; }
+.drop { position: relative; }
+.drop > summary { list-style: none; }
+.drop > summary::-webkit-details-marker { display: none; }
+.drop[open] > div { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; display: flex; flex-direction: column; gap: 6px; background: #fffdf6; padding: 8px; border: 1.5px solid var(--text); border-radius: 10px; min-width: 140px; }
+#ghost { position: fixed; top: 40%; left: -200px; opacity: 0; width: 10px; height: 10px; font-size: 16px; }
+.arch { margin-top: 34px; }
+.arch div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.arch .is-done { background: var(--paper-2); }
+@media (max-width: 860px) { .clues { display: none; } }
+</style>
+</head>
+<body>
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <div class="fp-game__meta"><span id="clock" class="fp-clock">0:00</span></div>
+  </header>
+  <div class="fp-game__head">
+    <div>
+      <p class="fp-hand" id="sub">Five by five.</p>
+      <h1 id="title">The Mini</h1>
+    </div>
+  </div>
+  <div class="mx">
+    <div>
+      <div id="board" aria-label="Crossword grid"></div>
+      <div id="bar" aria-live="polite">
+        <button id="prev" aria-label="Previous clue">‹</button>
+        <div><span id="barnum">1A</span><span id="bartext"></span></div>
+        <button id="next" aria-label="Next clue">›</button>
+      </div>
+      <div class="fp-tools">
+        <details class="drop"><summary class="fp-btn fp-btn--sm">Check</summary>
+          <div><button class="fp-btn fp-btn--sm" data-check="square">Square</button><button class="fp-btn fp-btn--sm" data-check="word">Word</button><button class="fp-btn fp-btn--sm" data-check="all">Puzzle</button></div></details>
+        <details class="drop"><summary class="fp-btn fp-btn--sm">Reveal</summary>
+          <div><button class="fp-btn fp-btn--sm" data-reveal="square">Square</button><button class="fp-btn fp-btn--sm" data-reveal="word">Word</button><button class="fp-btn fp-btn--sm" data-reveal="all">Puzzle</button></div></details>
+        <button class="fp-btn fp-btn--sm" id="clear">Clear</button>
+      </div>
+    </div>
+    <div>
+      <div class="clues">
+        <div><h3>Across</h3><ol id="across"></ol></div>
+        <div><h3>Down</h3><ol id="down"></ol></div>
+      </div>
+      <div class="arch">
+        <span class="fp-label">Back of the notebook</span>
+        <div id="archive"></div>
+      </div>
+      <details class="fp-howto">
+        <summary>How to play</summary>
+        <ul>
+          <li>Tap a square and type. Tap it again to switch between across and down.</li>
+          <li>Tab or Enter jumps to the next clue. Space flips direction. Arrows move.</li>
+          <li>Check crosses out wrong letters in red. Reveal fills them in, and the slip will mention it.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</div>
+<input id="ghost" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Type answer">
+<script src="../assets/arcade.js"></script>
+<script src="puzzles.js"></script>
+<script src="mini.js"></script>
+</body>
+</html>

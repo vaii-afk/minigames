@@ -1,0 +1,111 @@
+/* Free Period by antibrand.
+   The whole arcade lives on the back pages of a school notebook: graph paper, a red margin,
+   ballpoint blue for things you did, pencil grey for things you might do. */
+:root {
+  --paper: #f5f2e9;
+  --paper-2: #ece7da;
+  --grid: rgba(70, 110, 170, 0.13);
+  --grid-strong: rgba(70, 110, 170, 0.24);
+  --margin: #e0675e;
+  --ink: #23308a;          /* ballpoint */
+  --ink-soft: rgba(35, 48, 138, 0.12);
+  --pencil: #5d5b63;
+  --text: #1c1b20;
+  --muted: #6a6872;
+  --line: rgba(28, 27, 32, 0.16);
+  --hi: #ffe36b;           /* highlighter */
+  --ok: #2d8a5a;
+  --bad: #cf3b32;
+  --serif: 'Fraunces', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --hand: 'Kalam', 'Comic Neue', cursive;
+  --r: 6px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--text); font-family: var(--mono); font-size: 15px; line-height: 1.55;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the red margin line down the left of every page */
+body::before {
+  content: ''; position: fixed; top: 0; bottom: 0; left: 56px; width: 2px;
+  background: var(--margin); opacity: 0.55; pointer-events: none; z-index: 0;
+}
+@media (max-width: 640px) { body::before { left: 18px; } }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--hi); }
+
+.fp-wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px 0 88px; }
+@media (max-width: 640px) { .fp-wrap { padding: 0 16px 0 34px; } }
+
+.fp-hand { font-family: var(--hand); color: var(--ink); font-size: 1.15rem; line-height: 1.2; margin: 0; transform: rotate(-1.5deg); display: inline-block; }
+.fp-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* top bar */
+.fp-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.fp-top a { text-decoration: none; }
+.fp-crumb { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.fp-crumb b { color: var(--text); font-weight: 600; }
+.fp-crumb a:hover { color: var(--ink); }
+
+/* buttons */
+.fp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1.5px solid var(--text); border-radius: 999px; background: var(--paper); cursor: pointer;
+  font-family: var(--mono); font-size: 0.86rem; font-weight: 500; text-decoration: none; color: var(--text);
+  transition: transform .12s ease, background .12s ease;
+}
+.fp-btn:hover { background: #fff; }
+.fp-btn:active { transform: translateY(1px); }
+.fp-btn--ink { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fp-btn--ink:hover { background: #1a2470; }
+.fp-btn--sm { min-height: 34px; padding: 0 12px; font-size: 0.78rem; }
+.fp-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* toast */
+.fp-toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 60;
+  background: var(--text); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: 0.85rem;
+  transition: all .25s ease; pointer-events: none;
+}
+.fp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* result slip: a torn-off notebook page */
+.fp-slip { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(28, 27, 32, 0.35); opacity: 0; transition: opacity .2s ease; }
+.fp-slip.is-on { opacity: 1; }
+.fp-slip__card {
+  position: relative; width: min(420px, 100%); background: #fffdf6; padding: 30px 28px 26px; border-radius: 4px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.5);
+  background-image: repeating-linear-gradient(#fffdf6 0 27px, rgba(70,110,170,.18) 27px 28px);
+  transform: rotate(-0.6deg);
+}
+.fp-slip__card h2 { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; line-height: 1.05; margin: 10px 0 14px; }
+.fp-slip__lines p { margin: 0; line-height: 28px; }
+.fp-slip__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.fp-slip__x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 1.6rem; cursor: pointer; color: var(--muted); }
+
+/* game page shell */
+.fp-game { padding-bottom: 80px; }
+.fp-game__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin: 18px 0 22px; }
+.fp-game__head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 6px 0 0; letter-spacing: -0.01em; }
+.fp-game__meta { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: var(--muted); }
+.fp-clock { font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
+.fp-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.fp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.fp-howto { margin-top: 36px; max-width: 36em; color: var(--muted); font-size: 0.86rem; }
+.fp-howto summary { cursor: pointer; color: var(--text); }
+.fp-howto ul { padding-left: 18px; }
+
+/* focus */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

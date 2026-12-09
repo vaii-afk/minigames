@@ -48,6 +48,14 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; 
 .pad button { border: 1.5px solid #dfeadf; background: rgba(255,255,255,.04); color: #fff; border-radius: 12px; font-family: var(--mono); font-size: .78rem; touch-action: none; }
 .pad button.on { background: rgba(255,255,255,.22); }
 @media (pointer: coarse) { .pad { display: flex; } .keys { display: none; } }
+
+@media (max-width: 640px) {
+  #menu p:not(.fp-hand), .overlay p:not(.fp-hand) { display: none; }
+  #menu h1, .overlay h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  .fp-top .fp-label { display: none; }
+}
+.turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; opacity: .8; }
+@media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
 </style>
 </head>
 <body>
@@ -68,6 +76,7 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; 
     </div>
     <div id="panel" hidden></div>
   </div>
+  <p class="turn">plays better with your phone sideways</p>
   <div class="pad" aria-hidden="true">
     <div class="steer"><button data-k="left">◀</button><button data-k="right">▶</button></div>
     <div class="acts"><button data-k="punch">Punch</button><button data-k="kick">Kick</button><button data-k="brake">Brake</button><button data-k="gas">Gas</button></div>

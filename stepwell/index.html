@@ -38,6 +38,14 @@ canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 6p
   .stage { max-height: 92vh; width: auto; }
   canvas { height: 92vh; width: auto; }
 }
+
+@media (max-width: 640px) {
+  #menu p:not(.fp-hand), .overlay p:not(.fp-hand) { display: none; }
+  #menu h1, .overlay h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  .fp-top .fp-label { display: none; }
+}
+.turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; opacity: .8; }
+@media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
 </style>
 </head>
 <body>
@@ -58,6 +66,7 @@ canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 6p
       </div>
     </div>
   </div>
+  <p class="turn">plays better with your phone sideways</p>
   <div class="pad" aria-hidden="true">
     <div class="dpad"><button data-k="up">▲</button><button data-k="left">◀</button><button data-k="down">▼</button><button data-k="right">▶</button></div>
     <div class="acts"><button data-k="shift">Tiptoe</button><button data-k="strike">Strike</button><button data-k="enter" style="grid-column:1/3">OK</button></div>

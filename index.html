@@ -8,206 +8,302 @@
 <meta property="og:title" content="Free Period by antibrand">
 <meta property="og:description" content="The games from the back of the computer lab. Free, no ads, no login.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f5f2e9">
+<meta name="theme-color" content="#fbf6ec">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/arcade.css">
 <style>
-.hero { padding: 40px 0 56px; position: relative; }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(4rem, 14vw, 10rem); line-height: .86; letter-spacing: -0.02em; margin: 14px 0 26px; }
-.hero h1 i { font-style: italic; color: var(--ink); }
-.hero p.lede { max-width: 31em; font-size: 1.02rem; color: var(--muted); margin: 0; }
-.hero .stamp {
-  position: absolute; right: 0; top: 56px; transform: rotate(8deg); border: 2px solid var(--margin); color: var(--margin);
-  font-family: var(--mono); font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; padding: 8px 12px; border-radius: 4px; opacity: .85;
+/* The lobby uses the same language as the cabinet games: cream paper, plum ink, chunky shadows.
+   Spacing runs on an 8px scale. Every card has the same anatomy: picture, kicker, title, one line, footer. */
+:root {
+  --page: #fbf6ec; --card: #fffdf8; --plum: #2a1f3d; --plum-2: #5a4f6b; --plum-3: rgba(42,31,61,.14);
+  --coral: #ff7a59; --teal: #2fb5a6; --gold: #f6c445; --pink: #c2456b; --green: #2f9e6a;
+  --sans: 'Figtree', system-ui, sans-serif;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  --radius: 20px; --lift: 0 4px 0 var(--plum); --lift-hi: 0 7px 0 var(--plum);
 }
-@media (max-width: 760px) { .hero .stamp { position: static; display: inline-block; margin-top: 22px; transform: rotate(-3deg); } }
+body { font-family: var(--sans); font-size: 17px; line-height: 1.55; color: var(--plum); background-color: var(--page);
+  background-image: linear-gradient(rgba(42,31,61,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(42,31,61,.045) 1px, transparent 1px); background-size: 24px 24px; }
+body::before { display: none; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--s3); }
+@media (max-width: 600px) { .wrap { padding: 0 var(--s2); } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 12px; }
 
-section { padding: 30px 0 46px; }
-.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; border-bottom: 1.5px solid var(--text); padding-bottom: 10px; margin-bottom: 22px; }
-.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; line-height: 1; }
+/* type */
+.eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--plum-2); margin: 0; }
+.hand { font-family: var(--hand); color: var(--pink); font-size: 1.15rem; line-height: 1.2; margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1; letter-spacing: -.01em; }
 
-.today { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-@media (max-width: 1000px) { .today { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .today { grid-template-columns: 1fr; } }
-.card {
-  position: relative; display: flex; flex-direction: column; gap: 10px; text-decoration: none; padding: 20px 20px 18px;
-  background: #fffdf6; border: 1.5px solid var(--text); border-radius: 10px; min-height: 240px;
-  box-shadow: 4px 4px 0 var(--text); transition: transform .12s ease, box-shadow .12s ease;
+/* top bar */
+.top { display: flex; justify-content: space-between; align-items: center; padding: var(--s3) 0; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--plum-2); }
+.top a { text-decoration: none; } .top a:hover { color: var(--plum); }
+.top b { color: var(--plum); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s5); align-items: center; padding: var(--s5) 0 var(--s6); }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: var(--s4); padding: var(--s3) 0 var(--s5); } }
+.hero h1 { font-size: clamp(4rem, 11vw, 8.5rem); line-height: .86; letter-spacing: -.03em; margin: var(--s2) 0 var(--s3); }
+.hero h1 i { display: inline-block; text-shadow: 4px 4px 0 #fff, 8px 8px 0 rgba(255,122,89,.55); }
+.lede { font-size: 1.2rem; line-height: 1.5; max-width: 30ch; margin: 0 0 var(--s4); color: var(--plum); }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--plum); background: #fff; color: var(--plum); font: 700 15px/1 var(--sans); text-decoration: none; box-shadow: var(--lift); transition: transform .12s, box-shadow .12s; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--lift-hi); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--plum); }
+.btn--go { background: var(--coral); color: #fff; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: var(--s3); }
+.pill { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--plum-3); color: var(--plum-2); }
+.pill::before { content: '✓ '; color: var(--green); }
+
+/* the register: today's progress at a glance */
+.register { background: var(--card); border: 2px solid var(--plum); border-radius: var(--radius); box-shadow: var(--lift); padding: var(--s3); transform: rotate(1.2deg); }
+@media (max-width: 900px) { .register { transform: none; } }
+.register header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); padding-bottom: var(--s2); border-bottom: 2px dashed var(--plum-3); }
+.register h2 { font-size: 1.7rem; }
+.register ol { list-style: none; margin: 0; padding: 0; }
+.register li a { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--plum-3); text-decoration: none; border-radius: 10px; }
+.register li a:hover { background: #fff3e6; }
+.register .box { width: 24px; height: 24px; border: 2px solid var(--plum); border-radius: 7px; display: grid; place-items: center; font-weight: 700; color: #fff; font-size: 14px; }
+.register .done .box { background: var(--green); border-color: var(--green); }
+.register .name { font-weight: 600; }
+.register .state { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--plum-2); }
+.register .done .state { color: var(--green); }
+.register footer { padding-top: var(--s2); display: flex; justify-content: space-between; align-items: center; gap: var(--s2); }
+.register footer p { margin: 0; font-size: .92rem; color: var(--plum-2); }
+
+/* sections */
+section { padding: var(--s5) 0; }
+.head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: var(--s4); }
+.head h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
+.head p.sub { margin: 0; color: var(--plum-2); max-width: 56ch; text-wrap: pretty; }
+
+/* cards */
+.grid { display: grid; gap: var(--s3); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.grid--cab { grid-template-columns: repeat(6, 1fr); }
+.grid--cab .card { grid-column: span 2; }
+.grid--cab .card.big { grid-column: span 3; }
+@media (max-width: 1000px) { .grid--4 { grid-template-columns: repeat(2, 1fr); } .grid--cab { grid-template-columns: repeat(2, 1fr); } .grid--cab .card, .grid--cab .card.big { grid-column: span 1; } }
+@media (max-width: 600px) { .grid--4, .grid--cab { grid-template-columns: 1fr; } }
+.card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 2px solid var(--plum); border-radius: var(--radius); box-shadow: var(--lift); overflow: hidden; text-decoration: none; transition: transform .14s ease, box-shadow .14s ease; }
+.card:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: var(--lift-hi); }
+.card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--plum); }
+.card .pic { height: 168px; border-bottom: 2px solid var(--plum); display: grid; place-items: center; overflow: hidden; }
+.card .pic svg { height: 112px; width: auto; display: block; transition: transform .25s ease; }
+.card:hover .pic svg { transform: scale(1.04) rotate(-1deg); }
+.grid--cab .card .pic { height: 200px; }
+.grid--cab .card.big .pic { height: 260px; }
+.grid--cab .card .pic svg { width: 100%; height: 100%; }
+.grid--cab .card:hover .pic svg { transform: scale(1.03); }
+.card .body { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s3); flex: 1; }
+.card .hand { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card h3 { font-size: 1.85rem; }
+.card.big h3 { font-size: 2.3rem; }
+.card p.desc { margin: 0; color: var(--plum-2); font-size: .98rem; line-height: 1.5; }
+.card .foot { margin-top: auto; padding-top: var(--s2); display: flex; justify-content: space-between; align-items: center; gap: var(--s1); }
+.play { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .95rem; padding: 8px 16px; border-radius: 999px; background: var(--plum); color: #fff; }
+.card:hover .play { background: var(--coral); }
+.meta { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--plum-2); text-align: right; }
+.card.done .play { background: var(--green); }
+.card .stamp { position: absolute; top: 14px; right: 14px; font-family: var(--hand); font-size: 1.1rem; color: var(--green); background: #fff; border: 2px solid var(--green); border-radius: 999px; padding: 2px 12px; transform: rotate(6deg); display: none; }
+.card.done .stamp { display: block; }
+/* picture backgrounds for the dailies */
+.bg-mini { background: #fff1b8; } .bg-sudoku { background: #d6e8ff; } .bg-mines { background: #d4f2e1; } .bg-seven { background: #ffe0d2; }
+
+/* in the works */
+.soon .card { border-style: dashed; box-shadow: none; background: rgba(255,253,248,.6); }
+.soon .card:hover { box-shadow: var(--lift); background: var(--card); }
+.soon .card .body { padding: var(--s3); }
+.soon .vote { font-weight: 700; font-size: .92rem; color: var(--pink); }
+.soon .card:hover .vote { text-decoration: underline; text-underline-offset: 3px; }
+
+/* elsewhere */
+.greats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); list-style: none; padding: 0; margin: 0; }
+@media (max-width: 900px) { .greats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .greats { grid-template-columns: 1fr; } }
+.greats a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: var(--s2) var(--s3); border: 1.5px solid var(--plum-3); border-radius: 16px; background: rgba(255,253,248,.7); text-decoration: none; transition: border-color .12s, background .12s; }
+.greats a:hover { border-color: var(--plum); background: var(--card); }
+.greats b { font-weight: 700; display: flex; justify-content: space-between; }
+.greats b::after { content: '↗'; color: var(--plum-2); }
+.greats span { color: var(--plum-2); font-size: .92rem; }
+
+.footer { margin-top: var(--s5); padding: var(--s4) 0 var(--s6); border-top: 2px solid var(--plum); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); color: var(--plum-2); font-size: .92rem; }
+.footer p { margin: 0; }
+
+@media (max-width: 600px) {
+  .top #date { display: none; }
+  .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  .card .pic { height: 132px; } .card .pic svg { height: 92px; }
+  .grid--cab .card .pic, .grid--cab .card.big .pic { height: 190px; }
+  .card .body { padding: 20px; }
 }
-.card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--text); }
-.card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--text); }
-.card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; margin: 0; line-height: 1; }
-.card p { margin: 0; color: var(--muted); font-size: .88rem; }
-.card .art { height: 92px; margin: 0 0 4px; }
-.card .art svg { height: 100%; width: auto; display: block; }
-.card .status { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: .8rem; }
-.card .go { font-weight: 700; }
-.card.done .go { color: var(--ok); }
-.card .tick { position: absolute; top: 14px; right: 16px; font-family: var(--hand); color: var(--ok); font-size: 1.6rem; transform: rotate(-8deg); display: none; }
-.card.done .tick { display: block; }
-
-.cab { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-.cab .card { grid-column: span 2; min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; }
-.cab .card.big { grid-column: span 3; }
-@media (max-width: 860px) { .cab { grid-template-columns: 1fr 1fr; } .cab .card, .cab .card.big { grid-column: span 1; } }
-@media (max-width: 600px) { .cab { grid-template-columns: 1fr; } }
-.cab .card .art { height: 190px; margin: 0; border-bottom: 1.5px solid var(--text); overflow: hidden; }
-.cab .card.big .art { height: 240px; }
-.cab .card .art svg { width: 100%; height: 100%; display: block; }
-.cab .card .txt { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.cab .card .fp-hand { margin: 0; font-size: 1.05rem; }
-.cab .card h3 { font-size: 2rem; }
-.cab .card.big h3 { font-size: 2.4rem; }
-.cab .card .status { margin-top: 8px; }
-
-.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (max-width: 860px) { .soon { grid-template-columns: 1fr 1fr; } }
-.soon div { border: 1.5px dashed var(--pencil); border-radius: 10px; padding: 14px; min-height: 120px; }
-.soon b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; display: block; margin-bottom: 4px; }
-.soon span { font-size: .8rem; color: var(--muted); }
-
-.greats { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 40px; }
-@media (max-width: 760px) { .greats { columns: 1; } }
-.greats li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: baseline; }
-.greats a { font-weight: 700; white-space: nowrap; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.greats span { color: var(--muted); font-size: .86rem; }
-
-.foot { padding: 30px 0 60px; color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; border-top: 1.5px solid var(--text); }
-.streaks { font-size: .82rem; color: var(--muted); }
-.streaks b { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .register { transform: none; } }
 </style>
 </head>
 <body>
-<div class="fp-wrap">
-  <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <b>Free Period</b></nav>
-    <span class="fp-label" id="date"></span>
+<div class="wrap">
+  <header class="top">
+    <nav aria-label="Breadcrumb"><a href="/">antibrand</a> / <b>Free Period</b></nav>
+    <span id="date"></span>
   </header>
 
   <div class="hero">
-    <p class="fp-hand">teacher’s absent. nobody’s checking.</p>
-    <h1>Free <i>Period</i></h1>
-    <p class="lede">The games from the back of the computer lab, together on one page again. They’re free and they’ll stay free. Nothing here makes you sit through a thirty-second ad for a game you’ll never download.</p>
-    <span class="stamp">No ads · No login</span>
+    <div>
+      <p class="hand">teacher’s absent. nobody’s checking.</p>
+      <h1>Free <i>Period</i></h1>
+      <p class="lede">The games from the back of the computer lab, together on one page again. Nothing here makes you sit through a thirty-second ad for a game you’ll never download.</p>
+      <div class="ctas">
+        <a class="btn btn--go" href="#today">Start today’s four ↓</a>
+        <a class="btn" href="#cabinet">Open the cabinet</a>
+      </div>
+      <div class="pills"><span class="pill">Free</span><span class="pill">No ads</span><span class="pill">No login</span></div>
+    </div>
+    <aside class="register" aria-labelledby="reg-h">
+      <header><h2 id="reg-h">Today’s register</h2><p class="hand" id="reg-day"></p></header>
+      <ol id="register">
+        <li data-g="mini"><a href="mini/"><span class="box"></span><span class="name">The Mini</span><span class="state">Not yet</span></a></li>
+        <li data-g="sudoku"><a href="sudoku/"><span class="box"></span><span class="name">Sudoku</span><span class="state">Not yet</span></a></li>
+        <li data-g="mines"><a href="minesweeper/"><span class="box"></span><span class="name">Minesweeper</span><span class="state">Not yet</span></a></li>
+        <li data-g="seventiles"><a href="seventiles/"><span class="box"></span><span class="name">Seven Tiles</span><span class="state">Not yet</span></a></li>
+      </ol>
+      <footer><p id="reg-note">Answer all four and you’re marked present.</p></footer>
+    </aside>
   </div>
 
-  <section aria-labelledby="t-today">
-    <div class="sec-head">
+  <section id="today" aria-labelledby="t-today">
+    <div class="head">
+      <p class="eyebrow">Every day</p>
       <h2 id="t-today">Today’s four</h2>
-      <span class="streaks" id="streaks">Same boards for everyone. New ones at midnight, India time.</span>
+      <p class="sub">Same boards for everyone. New ones at midnight, India time.</p>
     </div>
-    <div class="today">
+    <div class="grid grid--4">
       <a class="card" href="mini/" data-game="mini">
-        <span class="tick">done ✓</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="#fffdf6" stroke="#1c1b20" stroke-width="2"><rect x="2" y="2" width="96" height="96"/></g><g fill="#1c1b20"><rect x="2" y="2" width="19" height="19"/><rect x="79" y="79" width="19" height="19"/></g><g stroke="#1c1b20" stroke-width="1"><path d="M21 2v96M40 2v96M59 2v96M79 2v96M2 21h96M2 40h96M2 59h96M2 79h96"/></g><rect x="21" y="40" width="77" height="19" fill="#ffe36b" opacity=".7"/><text x="27" y="55" font-family="Kalam" font-size="15" fill="#23308a">N</text><text x="46" y="55" font-family="Kalam" font-size="15" fill="#23308a">O</text><text x="65" y="55" font-family="Kalam" font-size="15" fill="#23308a">D</text></svg></div>
-        <h3>The Mini</h3>
-        <p>A five-by-five crossword with clues that know what a mess hall is.</p>
-        <div class="status"><span class="go">Play →</span><span data-meta>~3 min</span></div>
+        <span class="stamp">done</span>
+        <div class="pic bg-mini" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="#fffdf6" stroke="#1c1b20" stroke-width="2"><rect x="2" y="2" width="96" height="96"/></g><g fill="#1c1b20"><rect x="2" y="2" width="19" height="19"/><rect x="79" y="79" width="19" height="19"/></g><g stroke="#1c1b20" stroke-width="1"><path d="M21 2v96M40 2v96M59 2v96M79 2v96M2 21h96M2 40h96M2 59h96M2 79h96"/></g><rect x="21" y="40" width="77" height="19" fill="#ffe36b" opacity=".7"/><text x="27" y="55" font-family="Kalam" font-size="15" fill="#23308a">N</text><text x="46" y="55" font-family="Kalam" font-size="15" fill="#23308a">O</text><text x="65" y="55" font-family="Kalam" font-size="15" fill="#23308a">D</text></svg></div>
+        <div class="body">
+          <h3>The Mini</h3>
+          <p class="desc">A five-by-five crossword you can finish before the kettle does.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta" data-meta>~3 min</span></div>
+        </div>
       </a>
       <a class="card" href="sudoku/" data-game="sudoku">
-        <span class="tick">done ✓</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" fill="#fffdf6" stroke="#1c1b20" stroke-width="3"/><g stroke="#1c1b20" stroke-width="1" opacity=".35"><path d="M12.7 2v96M23.3 2v96M44.7 2v96M55.3 2v96M76.7 2v96M87.3 2v96M2 12.7h96M2 23.3h96M2 44.7h96M2 55.3h96M2 76.7h96M2 87.3h96"/></g><g stroke="#1c1b20" stroke-width="2"><path d="M34 2v96M66 2v96M2 34h96M2 66h96"/></g><g font-family="JetBrains Mono" font-size="9" fill="#1c1b20"><text x="5" y="11">5</text><text x="26" y="21">3</text><text x="48" y="43">7</text><text x="69" y="64">1</text><text x="80" y="96">9</text><text x="15" y="75">2</text></g><g font-family="Kalam" font-size="10" fill="#23308a"><text x="58" y="21">8</text><text x="36" y="86">4</text></g></svg></div>
-        <h3>Sudoku</h3>
-        <p>One a day at medium. Pencil marks, undo and no judgment.</p>
-        <div class="status"><span class="go">Play →</span><span data-meta>~12 min</span></div>
+        <span class="stamp">done</span>
+        <div class="pic bg-sudoku" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" fill="#fffdf6" stroke="#1c1b20" stroke-width="3"/><g stroke="#1c1b20" stroke-width="1" opacity=".35"><path d="M12.7 2v96M23.3 2v96M44.7 2v96M55.3 2v96M76.7 2v96M87.3 2v96M2 12.7h96M2 23.3h96M2 44.7h96M2 55.3h96M2 76.7h96M2 87.3h96"/></g><g stroke="#1c1b20" stroke-width="2"><path d="M34 2v96M66 2v96M2 34h96M2 66h96"/></g><g font-family="JetBrains Mono" font-size="9" fill="#1c1b20"><text x="5" y="11">5</text><text x="26" y="21">3</text><text x="48" y="43">7</text><text x="69" y="64">1</text><text x="80" y="96">9</text><text x="15" y="75">2</text></g><g font-family="Kalam" font-size="10" fill="#23308a"><text x="58" y="21">8</text><text x="36" y="86">4</text></g></svg></div>
+        <div class="body">
+          <h3>Sudoku</h3>
+          <p class="desc">One medium board a day, with pencil marks and as much undo as you need.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta" data-meta>~12 min</span></div>
+        </div>
       </a>
       <a class="card" href="minesweeper/" data-game="mines">
-        <span class="tick">done ✓</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ece7da"/><path d="M0 0v6" stroke="#5d5b63" stroke-width="1.4" opacity=".35"/></pattern></defs><rect x="2" y="2" width="96" height="96" fill="url(#h)" stroke="#1c1b20" stroke-width="3"/><path d="M2 2h58v38h-20v20h-38z" fill="#fffdf6"/><g stroke="#1c1b20" stroke-width="1" opacity=".3"><path d="M21 2v96M40 2v96M60 2v96M79 2v96M2 21h96M2 40h96M2 60h96M2 79h96"/></g><g font-family="JetBrains Mono" font-weight="700" font-size="13"><text x="46" y="16" fill="#2f49c4">1</text><text x="46" y="35" fill="#2d8a5a">2</text><text x="26" y="54" fill="#2f49c4">1</text><text x="7" y="54" fill="#2f49c4">1</text></g><path d="M66 46v12" stroke="#1c1b20" stroke-width="1.6"/><path d="M66 46l9 3.5-9 3.5z" fill="#cf3b32"/><circle cx="50" cy="69" r="5.5" fill="#23308a"/></svg></div>
-        <h3>Minesweeper</h3>
-        <p>A fresh field daily. We open the first square so nobody loses on turn one.</p>
-        <div class="status"><span class="go">Play →</span><span data-meta>~4 min</span></div>
+        <span class="stamp">done</span>
+        <div class="pic bg-mines" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#ece7da"/><path d="M0 0v6" stroke="#5d5b63" stroke-width="1.4" opacity=".35"/></pattern></defs><rect x="2" y="2" width="96" height="96" fill="url(#h)" stroke="#1c1b20" stroke-width="3"/><path d="M2 2h58v38h-20v20h-38z" fill="#fffdf6"/><g stroke="#1c1b20" stroke-width="1" opacity=".3"><path d="M21 2v96M40 2v96M60 2v96M79 2v96M2 21h96M2 40h96M2 60h96M2 79h96"/></g><g font-family="JetBrains Mono" font-weight="700" font-size="13"><text x="46" y="16" fill="#2f49c4">1</text><text x="46" y="35" fill="#2d8a5a">2</text><text x="26" y="54" fill="#2f49c4">1</text><text x="7" y="54" fill="#2f49c4">1</text></g><path d="M66 46v12" stroke="#1c1b20" stroke-width="1.6"/><path d="M66 46l9 3.5-9 3.5z" fill="#cf3b32"/><circle cx="50" cy="69" r="5.5" fill="#23308a"/></svg></div>
+        <div class="body">
+          <h3>Minesweeper</h3>
+          <p class="desc">A fresh field daily. We open the first square so nobody loses on turn one.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta" data-meta>~4 min</span></div>
+        </div>
       </a>
       <a class="card" href="seventiles/" data-game="seventiles">
-        <span class="tick">done ✓</span>
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 130 100"><g stroke="#1c1b20" stroke-width="2"><rect x="4" y="26" width="34" height="38" rx="5" fill="#fff3c4"/><rect x="48" y="16" width="34" height="38" rx="5" fill="#b9f3c8"/><rect x="92" y="30" width="34" height="38" rx="5" fill="#fff3c4"/></g><g font-family="Fraunces" font-size="24" fill="#1c1b20" text-anchor="middle"><text x="21" y="54">Q</text><text x="65" y="44">U</text><text x="109" y="58">I</text></g><g font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#1c1b20"><text x="30" y="60">10</text><text x="76" y="50">1</text><text x="120" y="64">1</text></g><rect x="28" y="76" width="74" height="14" rx="4" fill="#ff7a59"/><text x="65" y="86" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">WORD ×3</text></svg></div>
-        <h3>Seven Tiles</h3>
-        <p>Seven letters, eight turns and the same tiles as everyone you’ll send your score to.</p>
-        <div class="status"><span class="go">Play →</span><span data-meta>~8 min</span></div>
+        <span class="stamp">done</span>
+        <div class="pic bg-seven" aria-hidden="true"><svg viewBox="0 0 130 100"><g stroke="#1c1b20" stroke-width="2"><rect x="4" y="26" width="34" height="38" rx="5" fill="#fff3c4"/><rect x="48" y="16" width="34" height="38" rx="5" fill="#b9f3c8"/><rect x="92" y="30" width="34" height="38" rx="5" fill="#fff3c4"/></g><g font-family="Fraunces" font-size="24" fill="#1c1b20" text-anchor="middle"><text x="21" y="54">Q</text><text x="65" y="44">U</text><text x="109" y="58">I</text></g><g font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#1c1b20"><text x="30" y="60">10</text><text x="76" y="50">1</text><text x="120" y="64">1</text></g><rect x="28" y="76" width="74" height="14" rx="4" fill="#ff7a59"/><text x="65" y="86" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">WORD ×3</text></svg></div>
+        <div class="body">
+          <h3>Seven Tiles</h3>
+          <p class="desc">Seven letters, eight turns and the same tiles as everyone you’ll send your score to.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta" data-meta>~8 min</span></div>
+        </div>
       </a>
     </div>
   </section>
 
-  <section aria-labelledby="t-cab">
-    <div class="sec-head">
+  <section id="cabinet" aria-labelledby="t-cab">
+    <div class="head">
+      <p class="eyebrow">Whenever you like</p>
       <h2 id="t-cab">The cabinet</h2>
-      <span class="streaks">Bigger games. Keyboard or touch.</span>
+      <p class="sub">Bigger games for a longer free period. Keyboard, mouse or touch.</p>
     </div>
-    <div class="cab">
+    <div class="grid grid--cab">
       <a class="card big" href="stepwell/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="swg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8b8"/><stop offset="1" stop-color="#f7a98b"/></linearGradient><linearGradient id="swl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient></defs><rect width="480" height="240" fill="#f2bf8f"/><g fill="#d99a6c" opacity=".7"><path d="M20 70h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M20 150h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/></g><g fill="#5fb8b0" opacity=".6"><path d="M140 70V44q18-22 36 0v26z"/><path d="M332 70V44q18-22 36 0v26z"/><path d="M140 150v-26q18-22 36 0v26z"/><path d="M332 150v-26q18-22 36 0v26z"/></g><path d="M60 0h70l190 240H230z" fill="url(#swl)"/><path d="M300 0h50l130 200v40h-40z" fill="url(#swl)"/><path d="M0 8q240 50 480 0" stroke="#3a2238" stroke-opacity=".45" fill="none"/><g fill="#ffb43b"><circle cx="40" cy="13" r="4"/><circle cx="100" cy="22" r="4" fill="#ff7a59"/><circle cx="160" cy="28" r="4"/><circle cx="220" cy="31" r="4"/><circle cx="280" cy="31" r="4" fill="#ff7a59"/><circle cx="340" cy="27" r="4"/><circle cx="400" cy="20" r="4"/><circle cx="450" cy="13" r="4" fill="#ff7a59"/></g><g stroke="#3a2238" stroke-width="2"><rect x="0" y="172" width="480" height="14" rx="3" fill="#e8a873"/></g><rect x="0" y="172" width="480" height="4" fill="#ffd2a1"/><path d="M0 214q30-6 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V240H0z" fill="#5fd0c6" opacity=".9"/><g fill="#ffb43b"><circle cx="90" cy="216" r="4"/><circle cx="260" cy="214" r="4" fill="#ff7a59"/><circle cx="400" cy="216" r="4"/></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M182 118q-18 2-34 10" stroke="#3a2238" stroke-width="7" fill="none"/><path d="M182 118q-18 2-34 10" stroke="#ff7a59" stroke-width="4" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="9" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="6" fill="none"/><path d="M180 116h16l4 32h-24z" fill="#2fb5a6" stroke="#3a2238" stroke-width="2"/><path d="M196 122l18-14" stroke="#3a2238" stroke-width="8" fill="none"/><path d="M196 122l18-14" stroke="#2fb5a6" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#3a2238" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#f4f6fa" stroke-width="2.5" fill="none"/></g><circle cx="189" cy="104" r="8" fill="#c98a5e" stroke="#3a2238" stroke-width="2"/><path d="M181 102a8 8 0 0 1 16 0z" fill="#2a1a2a"/><g transform="translate(330 172)"><path d="M-8 0l2-26M8 0l-2-26" stroke="#3a2238" stroke-width="8" stroke-linecap="round"/><path d="M-8 0l2-26M8 0l-2-26" stroke="#6b5a44" stroke-width="5" stroke-linecap="round"/><path d="M-12-26h24l-2-34h-20z" fill="#c9b27a" stroke="#3a2238" stroke-width="2"/><path d="M-12-26q-6-18 0-34" fill="#c9b27a"/><circle cx="2" cy="-68" r="8" fill="#b67a54" stroke="#3a2238" stroke-width="2"/><ellipse cx="0" cy="-75" rx="9" ry="4" fill="#6b5a44" stroke="#3a2238" stroke-width="1.5"/><path d="M3-64q4-2 8 1" stroke="#2a1a2a" stroke-width="2.5" fill="none"/><g font-family="Kalam" font-weight="700" fill="#3a2238"><text x="12" y="-82" font-size="12">z</text><text x="20" y="-96" font-size="10" opacity=".6">z</text></g></g></svg></div>
-        <div class="txt">
-          <span class="fp-hand">closing time was an hour ago</span>
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="swg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8b8"/><stop offset="1" stop-color="#f7a98b"/></linearGradient><linearGradient id="swl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient></defs><rect width="480" height="240" fill="#f2bf8f"/><g fill="#d99a6c" opacity=".7"><path d="M20 70h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M20 150h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/></g><g fill="#5fb8b0" opacity=".6"><path d="M140 70V44q18-22 36 0v26z"/><path d="M332 70V44q18-22 36 0v26z"/><path d="M140 150v-26q18-22 36 0v26z"/><path d="M332 150v-26q18-22 36 0v26z"/></g><path d="M60 0h70l190 240H230z" fill="url(#swl)"/><path d="M300 0h50l130 200v40h-40z" fill="url(#swl)"/><path d="M0 8q240 50 480 0" stroke="#3a2238" stroke-opacity=".45" fill="none"/><g fill="#ffb43b"><circle cx="40" cy="13" r="4"/><circle cx="100" cy="22" r="4" fill="#ff7a59"/><circle cx="160" cy="28" r="4"/><circle cx="220" cy="31" r="4"/><circle cx="280" cy="31" r="4" fill="#ff7a59"/><circle cx="340" cy="27" r="4"/><circle cx="400" cy="20" r="4"/><circle cx="450" cy="13" r="4" fill="#ff7a59"/></g><g stroke="#3a2238" stroke-width="2"><rect x="0" y="172" width="480" height="14" rx="3" fill="#e8a873"/></g><rect x="0" y="172" width="480" height="4" fill="#ffd2a1"/><path d="M0 214q30-6 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V240H0z" fill="#5fd0c6" opacity=".9"/><g fill="#ffb43b"><circle cx="90" cy="216" r="4"/><circle cx="260" cy="214" r="4" fill="#ff7a59"/><circle cx="400" cy="216" r="4"/></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M182 118q-18 2-34 10" stroke="#3a2238" stroke-width="7" fill="none"/><path d="M182 118q-18 2-34 10" stroke="#ff7a59" stroke-width="4" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="9" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="6" fill="none"/><path d="M180 116h16l4 32h-24z" fill="#2fb5a6" stroke="#3a2238" stroke-width="2"/><path d="M196 122l18-14" stroke="#3a2238" stroke-width="8" fill="none"/><path d="M196 122l18-14" stroke="#2fb5a6" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#3a2238" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#f4f6fa" stroke-width="2.5" fill="none"/></g><circle cx="189" cy="104" r="8" fill="#c98a5e" stroke="#3a2238" stroke-width="2"/><path d="M181 102a8 8 0 0 1 16 0z" fill="#2a1a2a"/><g transform="translate(330 172)"><path d="M-8 0l2-26M8 0l-2-26" stroke="#3a2238" stroke-width="8" stroke-linecap="round"/><path d="M-8 0l2-26M8 0l-2-26" stroke="#6b5a44" stroke-width="5" stroke-linecap="round"/><path d="M-12-26h24l-2-34h-20z" fill="#c9b27a" stroke="#3a2238" stroke-width="2"/><path d="M-12-26q-6-18 0-34" fill="#c9b27a"/><circle cx="2" cy="-68" r="8" fill="#b67a54" stroke="#3a2238" stroke-width="2"/><ellipse cx="0" cy="-75" rx="9" ry="4" fill="#6b5a44" stroke="#3a2238" stroke-width="1.5"/><path d="M3-64q4-2 8 1" stroke="#2a1a2a" stroke-width="2.5" fill="none"/><g font-family="Kalam" font-weight="700" fill="#3a2238"><text x="12" y="-82" font-size="12">z</text><text x="20" y="-96" font-size="10" opacity=".6">z</text></g></g></svg></div>
+        <div class="body">
+          <p class="hand">closing time was an hour ago</p>
           <h3>Stepwell</h3>
-          <p>Climb out of an 800-year-old stepwell before the monsoon fills it. The staff would still like to see your ticket.</p>
-          <div class="status"><span class="go">Play →</span><span>Platformer</span></div>
+          <p class="desc">Climb out of an 800-year-old stepwell before the monsoon fills it. The staff would still like to see your ticket.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta">Platformer · 25 min</span></div>
         </div>
       </a>
       <a class="card big" href="elbowroom/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="erg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset=".6" stop-color="#ffc3a0"/><stop offset="1" stop-color="#ffe4c4"/></linearGradient><radialGradient id="ers" cx=".5" cy=".55" r=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs><rect width="480" height="240" fill="url(#erg)"/><rect width="480" height="240" fill="url(#ers)"/><g fill="#a08cc8" opacity=".6"><ellipse cx="120" cy="60" rx="54" ry="17"/><path d="M70 58q-26-16-36-20l4 26q12 2 32-2z"/><ellipse cx="128" cy="72" rx="14" ry="4" transform="rotate(20 128 72)"/></g><circle cx="160" cy="56" r="2" fill="#3b2a5c"/><g><path d="M348 92h60l-26 30z" fill="#c68ba6"/><ellipse cx="378" cy="92" rx="32" ry="7" fill="#9fd8a8"/><rect x="370" y="78" width="13" height="11" fill="#fff6ea"/><path d="M367 79l9-8 9 8z" fill="#ff8fa3"/></g><g stroke="#2a1f3d" stroke-width="1.5"><circle cx="70" cy="110" r="13" fill="#4fd1c5"/><circle cx="430" cy="140" r="9" fill="#ff7ad9"/></g><g fill="#fff6f2"><circle cx="20" cy="130" r="26"/><circle cx="60" cy="126" r="22"/><circle cx="100" cy="132" r="26"/><circle cx="380" cy="132" r="26"/><circle cx="420" cy="126" r="22"/><circle cx="465" cy="130" r="26"/></g><rect y="130" width="480" height="110" fill="#fff4ef"/><path d="M226 130h28l170 110H56z" fill="#c9a7b8"/><path d="M226 130l-4 0-170 110h22zM254 130h4l170 110h-22z" fill="#ff8fa3"/><g fill="#fff"><path d="M239 136h2l3 14h-8z"/><path d="M237 162h6l5 26h-16z"/><path d="M235 202h10l6 38h-22z"/></g><g transform="translate(214 172)"><circle cx="-24" cy="-4" r="3" fill="#2a1f3d"/><path d="M-10 0h20l-2-12h-16z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-12-12h24l-2-18h-20z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><circle cy="-36" r="6" fill="#d9d4e6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-11-38h22l-8-20z" fill="#2a1f3d"/></g><g transform="translate(240 236)"><rect x="-7" y="-26" width="14" height="26" rx="5" fill="#1d1828"/><path d="M-20-22h40l-6-20h-28z" fill="#ff7a59" stroke="#2a1f3d" stroke-width="2"/><path d="M-16-42h32l-3-30q-13-6-26 0z" fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"/><rect x="-14" y="-62" width="28" height="5" fill="#ff7a59"/><circle cy="-84" r="13" fill="#2a1f3d"/><path d="M-13-86a13 13 0 0 1 26 0z" fill="#ff7a59"/><path d="M8-72q18-2 32 6" stroke="#ff5fa2" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
-        <div class="txt">
-          <span class="fp-hand">the witch on the broom started it</span>
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="erg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset=".6" stop-color="#ffc3a0"/><stop offset="1" stop-color="#ffe4c4"/></linearGradient><radialGradient id="ers" cx=".5" cy=".55" r=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs><rect width="480" height="240" fill="url(#erg)"/><rect width="480" height="240" fill="url(#ers)"/><g fill="#a08cc8" opacity=".6"><ellipse cx="120" cy="60" rx="54" ry="17"/><path d="M70 58q-26-16-36-20l4 26q12 2 32-2z"/><ellipse cx="128" cy="72" rx="14" ry="4" transform="rotate(20 128 72)"/></g><circle cx="160" cy="56" r="2" fill="#3b2a5c"/><g><path d="M348 92h60l-26 30z" fill="#c68ba6"/><ellipse cx="378" cy="92" rx="32" ry="7" fill="#9fd8a8"/><rect x="370" y="78" width="13" height="11" fill="#fff6ea"/><path d="M367 79l9-8 9 8z" fill="#ff8fa3"/></g><g stroke="#2a1f3d" stroke-width="1.5"><circle cx="70" cy="110" r="13" fill="#4fd1c5"/><circle cx="430" cy="140" r="9" fill="#ff7ad9"/></g><g fill="#fff6f2"><circle cx="20" cy="130" r="26"/><circle cx="60" cy="126" r="22"/><circle cx="100" cy="132" r="26"/><circle cx="380" cy="132" r="26"/><circle cx="420" cy="126" r="22"/><circle cx="465" cy="130" r="26"/></g><rect y="130" width="480" height="110" fill="#fff4ef"/><path d="M226 130h28l170 110H56z" fill="#c9a7b8"/><path d="M226 130l-4 0-170 110h22zM254 130h4l170 110h-22z" fill="#ff8fa3"/><g fill="#fff"><path d="M239 136h2l3 14h-8z"/><path d="M237 162h6l5 26h-16z"/><path d="M235 202h10l6 38h-22z"/></g><g transform="translate(214 172)"><circle cx="-24" cy="-4" r="3" fill="#2a1f3d"/><path d="M-10 0h20l-2-12h-16z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-12-12h24l-2-18h-20z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><circle cy="-36" r="6" fill="#d9d4e6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-11-38h22l-8-20z" fill="#2a1f3d"/></g><g transform="translate(240 236)"><rect x="-7" y="-26" width="14" height="26" rx="5" fill="#1d1828"/><path d="M-20-22h40l-6-20h-28z" fill="#ff7a59" stroke="#2a1f3d" stroke-width="2"/><path d="M-16-42h32l-3-30q-13-6-26 0z" fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"/><rect x="-14" y="-62" width="28" height="5" fill="#ff7a59"/><circle cy="-84" r="13" fill="#2a1f3d"/><path d="M-13-86a13 13 0 0 1 26 0z" fill="#ff7a59"/><path d="M8-72q18-2 32 6" stroke="#ff5fa2" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
+        <div class="body">
+          <p class="hand">the witch on the broom started it</p>
           <h3>Elbow Room</h3>
-          <p>A bike race over the clouds, through a glowing forest and across the moon, against seven riders who all throw punches. Granny Morwen throws the handbag.</p>
-          <div class="status"><span class="go">Play →</span><span>Racing brawler</span></div>
+          <p class="desc">A bike race across the clouds and the moon where every rider throws punches. Granny Morwen throws her handbag.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta">Racing brawler · 3 roads</span></div>
         </div>
       </a>
       <a class="card" href="snake/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#bfe3d2"/><g transform="rotate(-8 160 95)"><rect x="104" y="18" width="112" height="190" rx="30" fill="#2fb5a6" stroke="#2a1f3d" stroke-width="2.5"/><rect x="118" y="40" width="84" height="70" rx="8" fill="#263022" stroke="#2a1f3d" stroke-width="2"/><rect x="124" y="46" width="72" height="58" rx="3" fill="#b8d48a"/><g fill="#22301a"><rect x="132" y="80" width="8" height="8"/><rect x="140" y="80" width="8" height="8"/><rect x="148" y="80" width="8" height="8"/><rect x="148" y="72" width="8" height="8"/><rect x="148" y="64" width="8" height="8"/><rect x="156" y="64" width="8" height="8"/><rect x="164" y="64" width="8" height="8"/><path d="M182 60h2v8h-2zM179 63h8v2h-8z"/></g><g fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"><rect x="122" y="124" width="22" height="14" rx="7"/><rect x="149" y="124" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="176" y="124" width="22" height="14" rx="7"/><rect x="122" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="149" y="144" width="22" height="14" rx="7"/><rect x="176" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/></g></g><g font-family="Kalam" font-size="15" fill="#c2456b"><text x="222" y="40">Mom calling…</text></g></svg></div>
-        <div class="txt">
-          <span class="fp-hand">it’s your dad’s phone, technically</span>
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#bfe3d2"/><g transform="rotate(-8 160 95)"><rect x="104" y="18" width="112" height="190" rx="30" fill="#2fb5a6" stroke="#2a1f3d" stroke-width="2.5"/><rect x="118" y="40" width="84" height="70" rx="8" fill="#263022" stroke="#2a1f3d" stroke-width="2"/><rect x="124" y="46" width="72" height="58" rx="3" fill="#b8d48a"/><g fill="#22301a"><rect x="132" y="80" width="8" height="8"/><rect x="140" y="80" width="8" height="8"/><rect x="148" y="80" width="8" height="8"/><rect x="148" y="72" width="8" height="8"/><rect x="148" y="64" width="8" height="8"/><rect x="156" y="64" width="8" height="8"/><rect x="164" y="64" width="8" height="8"/><path d="M182 60h2v8h-2zM179 63h8v2h-8z"/></g><g fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"><rect x="122" y="124" width="22" height="14" rx="7"/><rect x="149" y="124" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="176" y="124" width="22" height="14" rx="7"/><rect x="122" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="149" y="144" width="22" height="14" rx="7"/><rect x="176" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/></g></g><g font-family="Kalam" font-size="15" fill="#c2456b"><text x="222" y="40">Mom calling…</text></g></svg></div>
+        <div class="body">
+          <p class="hand">it’s your dad’s phone, technically</p>
           <h3>Snake</h3>
-          <p>On the family phone. The battery is dying and your mom is about to call.</p>
-          <div class="status"><span class="go">Play →</span><span>Arcade</span></div>
+          <p class="desc">On the family phone. The battery is dying and your mom is about to call.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta">Arcade</span></div>
         </div>
       </a>
       <a class="card" href="paddle/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#e9b77f"/><g stroke="#c98e5d" stroke-opacity=".5"><path d="M0 22h320M0 44h320M0 66h320M0 88h320M0 110h320M0 132h320M0 154h320M0 176h320"/></g><rect x="56" y="34" width="208" height="122" rx="5" fill="#2f8fb5" stroke="#2a1f3d" stroke-width="2.5"/><rect x="61" y="39" width="198" height="112" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M61 95h198" stroke="#fff" stroke-width="1.2"/><rect x="158" y="28" width="4" height="134" fill="#fff"/><g stroke="#2a1f3d" stroke-width="2"><rect x="6" y="72" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="40" cy="76" r="17" fill="#e5484d"/><rect x="290" y="112" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="280" cy="117" r="17" fill="#2a2a33"/></g><ellipse cx="206" cy="80" rx="5" ry="3.5" fill="#2a1f3d" opacity=".3"/><circle cx="202" cy="70" r="5" fill="#fffaf0" stroke="#2a1f3d" stroke-width="1.5"/></svg></div>
-        <div class="txt">
-          <span class="fp-hand">the gym is free until four</span>
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#e9b77f"/><g stroke="#c98e5d" stroke-opacity=".5"><path d="M0 22h320M0 44h320M0 66h320M0 88h320M0 110h320M0 132h320M0 154h320M0 176h320"/></g><rect x="56" y="34" width="208" height="122" rx="5" fill="#2f8fb5" stroke="#2a1f3d" stroke-width="2.5"/><rect x="61" y="39" width="198" height="112" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M61 95h198" stroke="#fff" stroke-width="1.2"/><rect x="158" y="28" width="4" height="134" fill="#fff"/><g stroke="#2a1f3d" stroke-width="2"><rect x="6" y="72" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="40" cy="76" r="17" fill="#e5484d"/><rect x="290" y="112" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="280" cy="117" r="17" fill="#2a2a33"/></g><ellipse cx="206" cy="80" rx="5" ry="3.5" fill="#2a1f3d" opacity=".3"/><circle cx="202" cy="70" r="5" fill="#fffaf0" stroke="#2a1f3d" stroke-width="1.5"/></svg></div>
+        <div class="body">
+          <p class="hand">the gym is free until four</p>
           <h3>Paddle</h3>
-          <p>Table tennis against Coach, who has never once agreed a point was fair. Or bring a friend to the same keyboard.</p>
-          <div class="status"><span class="go">Play →</span><span>Sports</span></div>
+          <p class="desc">Table tennis against Coach, who has never once agreed that a point was fair.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta">1 or 2 players</span></div>
         </div>
       </a>
       <a class="card" href="solitaire/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#1f7f74"/><g stroke="#2a1f3d" stroke-width="2"><g transform="rotate(-14 120 120)"><rect x="96" y="60" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(-4 150 120)"><rect x="128" y="54" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(8 180 120)"><rect x="160" y="56" width="62" height="86" rx="7" fill="#fffaf0"/></g><rect x="28" y="30" width="50" height="70" rx="6" fill="#ff7a59"/></g><g font-family="Fraunces" fill="#d6334f" font-size="20"><text x="104" y="84" transform="rotate(-14 120 120)">A</text><text x="174" y="80" transform="rotate(8 180 120)" fill="#2a1f3d">K</text></g><g font-family="Fraunces" font-size="34" text-anchor="middle"><text x="160" y="112" fill="#d6334f">♥</text><text x="194" y="120" fill="#2a1f3d" transform="rotate(8 180 120)">♠</text></g><g transform="translate(262 150)"><circle r="16" fill="#f6c445" stroke="#2a1f3d" stroke-width="2"/><text y="4" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" fill="#2a1f3d">PC 7</text></g></svg></div>
-        <div class="txt">
-          <span class="fp-hand">computer 6, by the window</span>
+        <div class="pic" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#1f7f74"/><g stroke="#2a1f3d" stroke-width="2"><g transform="rotate(-14 120 120)"><rect x="96" y="60" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(-4 150 120)"><rect x="128" y="54" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(8 180 120)"><rect x="160" y="56" width="62" height="86" rx="7" fill="#fffaf0"/></g><rect x="28" y="30" width="50" height="70" rx="6" fill="#ff7a59"/></g><g font-family="Fraunces" fill="#d6334f" font-size="20"><text x="104" y="84" transform="rotate(-14 120 120)">A</text><text x="174" y="80" transform="rotate(8 180 120)" fill="#2a1f3d">K</text></g><g font-family="Fraunces" font-size="34" text-anchor="middle"><text x="160" y="112" fill="#d6334f">♥</text><text x="194" y="120" fill="#2a1f3d" transform="rotate(8 180 120)">♠</text></g><g transform="translate(262 150)"><circle r="16" fill="#f6c445" stroke="#2a1f3d" stroke-width="2"/><text y="4" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" fill="#2a1f3d">PC 7</text></g></svg></div>
+        <div class="body">
+          <p class="hand">computer 6, by the window</p>
           <h3>Solitaire</h3>
-          <p>Klondike with undo, draw one or three and a kid at the next computer who won’t stop helping.</p>
-          <div class="status"><span class="go">Play →</span><span>Cards</span></div>
+          <p class="desc">Klondike with undo and a kid at the next computer who won’t stop helping.</p>
+          <div class="foot"><span class="play">Play</span><span class="meta">Cards</span></div>
         </div>
       </a>
     </div>
   </section>
 
-  <section aria-labelledby="t-soon">
-    <div class="sec-head"><h2 id="t-soon">In the works</h2><span class="streaks">Want one sooner? Write to hello@antibrand.in</span></div>
-    <div class="soon">
-      <div><b>Last Bench</b><span>Pinball built into a school desk. The compass is a flipper.</span></div>
-      <div><b>Fleet</b><span>Battleships for two people and one phone. Look away when it isn’t your turn.</span></div>
-      <div><b>Stack</b><span>Falling blocks. Clearing a line sounds like the bell before lunch.</span></div>
+  <section class="soon" aria-labelledby="t-soon">
+    <div class="head">
+      <p class="eyebrow">Being built</p>
+      <h2 id="t-soon">In the works</h2>
+      <p class="sub">Tell us which one to finish first and we’ll start there.</p>
+    </div>
+    <div class="grid grid--4" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+      <a class="card" href="mailto:hello@antibrand.in?subject=Build%20Last%20Bench%20next"><div class="body"><h3>Last Bench</h3><p class="desc">Pinball built into a school desk. The compass is a flipper.</p><div class="foot"><span class="vote">I want this one →</span></div></div></a>
+      <a class="card" href="mailto:hello@antibrand.in?subject=Build%20Fleet%20next"><div class="body"><h3>Fleet</h3><p class="desc">Battleships for two people and one phone. Look away when it isn’t your turn.</p><div class="foot"><span class="vote">I want this one →</span></div></div></a>
+      <a class="card" href="mailto:hello@antibrand.in?subject=Build%20Stack%20next"><div class="body"><h3>Stack</h3><p class="desc">Falling blocks. Clearing a line sounds like the bell before lunch.</p><div class="foot"><span class="vote">I want this one →</span></div></div></a>
     </div>
   </section>
 
   <section aria-labelledby="t-greats">
-    <div class="sec-head"><h2 id="t-greats">The greats, elsewhere</h2><span class="streaks">Not ours. Worth your morning anyway.</span></div>
+    <div class="head">
+      <p class="eyebrow">Not ours</p>
+      <h2 id="t-greats">The greats, elsewhere</h2>
+      <p class="sub">Other people’s games, worth your morning anyway.</p>
+    </div>
     <ul class="greats">
-      <li><a href="https://www.nytimes.com/games/wordle/index.html" rel="noopener" target="_blank">Wordle</a><span>Six guesses. Still the best three minutes on the internet.</span></li>
-      <li><a href="https://www.nytimes.com/games/connections" rel="noopener" target="_blank">Connections</a><span>Four groups of four and one red herring you will fall for.</span></li>
-      <li><a href="https://www.chess.com/puzzles" rel="noopener" target="_blank">Chess puzzles</a><span>Find mate in two before your tea gets cold.</span></li>
-      <li><a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/" rel="noopener" target="_blank">Simon Tatham’s puzzles</a><span>Forty logic puzzles from 2004 that never needed updating.</span></li>
-      <li><a href="https://www.geoguessr.com/" rel="noopener" target="_blank">GeoGuessr</a><span>Dropped somewhere on Earth. Read the number plates.</span></li>
-      <li><a href="https://neal.fun/" rel="noopener" target="_blank">neal.fun</a><span>An afternoon of small, strange and very good ideas.</span></li>
+      <li><a href="https://www.nytimes.com/games/wordle/index.html" rel="noopener" target="_blank"><b>Wordle</b><span>Six guesses. Still the best three minutes on the internet.</span></a></li>
+      <li><a href="https://www.nytimes.com/games/connections" rel="noopener" target="_blank"><b>Connections</b><span>Four groups of four and one red herring you will fall for.</span></a></li>
+      <li><a href="https://www.chess.com/puzzles" rel="noopener" target="_blank"><b>Chess puzzles</b><span>Find mate in two before your tea gets cold.</span></a></li>
+      <li><a href="https://www.chiark.greenend.org.uk/~sgtatham/puzzles/" rel="noopener" target="_blank"><b>Simon Tatham’s puzzles</b><span>Forty logic puzzles from 2004 that never needed updating.</span></a></li>
+      <li><a href="https://www.geoguessr.com/" rel="noopener" target="_blank"><b>GeoGuessr</b><span>Dropped somewhere on Earth. Read the number plates.</span></a></li>
+      <li><a href="https://neal.fun/" rel="noopener" target="_blank"><b>neal.fun</b><span>An afternoon of small, strange and very good ideas.</span></a></li>
     </ul>
   </section>
 
-  <footer class="foot">
-    <span>Made by <a href="/">antibrand</a>. No ads and no trackers.</span>
-    <span>Scores and streaks live in your browser. Clear it and they go too.</span>
+  <footer class="footer">
+    <p>Made by <a href="/">antibrand</a>. No ads and no trackers.</p>
+    <p>Scores and streaks live in your browser. Clear it and they go too.</p>
   </footer>
 </div>
 <script src="assets/arcade.js"></script>
@@ -215,19 +311,28 @@ section { padding: 30px 0 46px; }
 (function () {
   const d = new Date(Date.now() + 5.5 * 3600e3);
   document.getElementById('date').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  let doneCount = 0, best = 0;
+  document.getElementById('reg-day').textContent = d.toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'UTC' }).toLowerCase();
+  const label = r => r.score != null ? r.score + ' pts' : 'Done in ' + FP.fmtTime(r.time);
+  let done = 0, best = 0;
   document.querySelectorAll('[data-game]').forEach(card => {
     const g = card.dataset.game, r = FP.doneToday(g), s = FP.streak(g);
     best = Math.max(best, s);
+    const row = document.querySelector(`#register [data-g="${g}"]`);
     if (r) {
-      doneCount++;
+      done++;
       card.classList.add('done');
-      card.querySelector('.go').textContent = r.score != null ? r.score + ' points' : 'Done in ' + FP.fmtTime(r.time);
-      card.querySelector('[data-meta]').textContent = s > 1 ? s + '-day streak' : 'see it again →';
-    } else if (s) card.querySelector('[data-meta]').textContent = s + '-day streak, keep it';
+      card.querySelector('.play').textContent = 'See it again';
+      card.querySelector('[data-meta]').textContent = label(r);
+      row.classList.add('done'); row.querySelector('.box').textContent = '✓'; row.querySelector('.state').textContent = label(r);
+    } else if (s) {
+      card.querySelector('[data-meta]').textContent = s + '-day streak';
+      row.querySelector('.state').textContent = s + '-day streak';
+    }
   });
-  if (doneCount === 4) document.getElementById('streaks').textContent = 'All four done. The bell hasn’t even gone yet.';
-  else if (doneCount) document.getElementById('streaks').textContent = doneCount + ' of 4 done today. New boards at midnight, India time.';
+  const note = document.getElementById('reg-note');
+  if (done === 4) note.textContent = 'All four. Marked present, with a gold star.';
+  else if (done) note.textContent = done + ' of 4 done. ' + (4 - done === 1 ? 'One more' : (4 - done) + ' more') + ' and you’re marked present.';
+  else if (best > 1) note.textContent = 'Your longest streak going is ' + best + ' days. Keep it.';
 })();
 </script>
 </body>

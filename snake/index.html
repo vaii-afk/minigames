@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snake on a brick phone, free and ad-free · Free Period by antibrand</title>
+<meta name="description" content="Snake on a phone that nobody makes anymore. Your mom will call. The battery will die. No ads, no login.">
+<meta name="theme-color" content="#bfe3d2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<link rel="stylesheet" href="../assets/cabinet.css">
+<style>
+body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #f2fff6 0%, #bfe3d2 45%, #5fa59a 100%); --keys: var(--plum); }
+.wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 980px; margin: 10px auto 0; }
+@media (max-width: 800px) { .wrap { grid-template-columns: 1fr; gap: 18px; justify-items: center; } .side { text-align: center; } }
+.phone { width: min(340px, 92vw); background: linear-gradient(160deg, #3fc6b4, #1f8f86); border: 2.5px solid var(--plum); border-radius: 46px 46px 60px 60px; padding: 22px 22px 26px; box-shadow: 0 4px 0 var(--plum), 0 40px 60px -30px rgba(42,31,61,.7), inset 0 4px 0 rgba(255,255,255,.35); position: relative; user-select: none; -webkit-user-select: none; }
+.phone::before { content: ''; position: absolute; top: 10px; left: 50%; width: 60px; height: 6px; margin-left: -30px; border-radius: 3px; background: rgba(42,31,61,.45); }
+.brand { text-align: center; font-family: var(--mono); font-weight: 700; font-size: .62rem; letter-spacing: .3em; color: rgba(255,255,255,.85); margin: 2px 0 8px; }
+.screen { background: #263022; border: 2px solid var(--plum); border-radius: 16px; padding: 10px; box-shadow: inset 0 3px 8px rgba(0,0,0,.4); }
+#lcd { display: block; width: 100%; aspect-ratio: 240 / 200; image-rendering: pixelated; border-radius: 6px; touch-action: none; }
+.soft { display: flex; justify-content: space-between; margin: 14px 4px 10px; }
+.soft button, .pad button { font-family: var(--mono); font-weight: 700; color: var(--plum); background: #fff7ea; border: 2px solid var(--plum); box-shadow: 0 3px 0 var(--plum); cursor: pointer; touch-action: manipulation; }
+.soft button { width: 92px; height: 34px; border-radius: 18px 18px 22px 22px; font-size: .7rem; }
+.soft button.ans { background: #b9f3c8; } .soft button.dec { background: #ffc2c2; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.pad button { height: 44px; border-radius: 20px; font-size: 1.05rem; line-height: 1; }
+.pad button small { display: block; font-size: .5rem; letter-spacing: .12em; opacity: .6; margin-top: 2px; }
+.pad button.dir { background: #ffe7b3; }
+.pad button:active, .soft button:active, .pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 var(--plum); }
+.side h1 { margin-bottom: 14px; }
+.side p { max-width: 28em; line-height: 1.55; }
+.side .stats { font-family: var(--mono); font-size: .82rem; display: flex; gap: 18px; flex-wrap: wrap; margin: 18px 0; }
+@media (max-width: 800px) { .side .stats { justify-content: center; } }
+.side .stats b { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
+</style>
+</head>
+<body class="cab">
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <span class="fp-label">M for sound</span>
+  </header>
+  <div class="wrap">
+    <div class="phone">
+      <p class="brand">FAMILY PHONE</p>
+      <div class="screen"><canvas id="lcd" width="240" height="200" aria-label="Snake game screen"></canvas></div>
+      <div class="soft"><button class="ans" id="softL">Answer</button><button class="dec" id="softR">Decline</button></div>
+      <div class="pad" id="pad">
+        <button data-n="1">1</button><button data-n="2" class="dir">2<small>UP</small></button><button data-n="3">3</button>
+        <button data-n="4" class="dir">4<small>LEFT</small></button><button data-n="5">5<small>PAUSE</small></button><button data-n="6" class="dir">6<small>RIGHT</small></button>
+        <button data-n="7">7</button><button data-n="8" class="dir">8<small>DOWN</small></button><button data-n="9">9</button>
+      </div>
+    </div>
+    <div class="side">
+      <p class="fp-hand">it’s your dad’s phone, technically</p>
+      <h1 class="cab-title" style="--shadow: rgba(47,181,166,.5)">Snake</h1>
+      <p>Eat the dots, don’t eat yourself, don’t hit the wall. The phone is old, so the battery drains while you play and someone in the family will ring at the worst possible moment.</p>
+      <div class="stats"><span>Best<b id="best">0</b></span><span>Missed calls, lifetime<b id="missed">0</b></span></div>
+      <button class="btn btn--teal" id="go">Play</button>
+    </div>
+  </div>
+  <div class="keys">
+    <span><b>←</b> <b>↑</b> <b>→</b> <b>↓</b> or the keypad to turn</span>
+    <span><b>Space</b> or <b>5</b> to pause</span>
+    <span><b>Y</b> answer, <b>N</b> decline</span>
+    <span>On a phone, swipe the screen</span>
+  </div>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="snake.js"></script>
+</body>
+</html>

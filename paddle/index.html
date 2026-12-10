@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paddle: table tennis against Coach, free and ad-free · Free Period by antibrand</title>
+<meta name="description" content="Table tennis in the school gym against a Coach who never admits a point was fair. One player or two on one keyboard. No ads, no login.">
+<meta name="theme-color" content="#f2c99a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<link rel="stylesheet" href="../assets/cabinet.css">
+<style>
+body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #fff1dc 0%, #f2c99a 50%, #c97d5d 100%); --keys: var(--plum); }
+canvas#t { aspect-ratio: 16 / 9; background: #e9b77f; }
+.comm { max-width: 1000px; margin: 14px auto 0; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.comm i { font-family: var(--serif); font-weight: 600; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--plum); background: #fff7ea; display: grid; place-items: center; font-style: normal; font-size: 1.1rem; }
+.comm p { margin: 0; font-family: var(--hand); font-size: 1.15rem; background: #fff7ea; border: 2px solid var(--plum); border-radius: 16px 16px 16px 4px; padding: 6px 14px; box-shadow: 0 3px 0 var(--plum); }
+.modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+</style>
+</head>
+<body class="cab">
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <span class="fp-label">M for sound · P to pause</span>
+  </header>
+  <div class="cab-stage">
+    <canvas id="t" width="640" height="360" aria-label="Table tennis game"></canvas>
+    <div class="cab-overlay" id="menu">
+      <div>
+        <p class="fp-hand">the gym is free until four</p>
+        <h1 style="--shadow: rgba(47,181,166,.5)">Paddle</h1>
+        <p>First to eleven, win by two. Coach has been playing since before you were born and has never once agreed that a point was fair.</p>
+        <div class="modes">
+          <button class="btn btn--go" data-mode="1">Play Coach</button>
+          <button class="btn" data-mode="2">Two players, one keyboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="comm" aria-live="polite"><i>C</i><p id="comm">Coach is warming up. Coach does not need to warm up.</p></div>
+  <div class="keys">
+    <span><b>Mouse</b> or <b>W</b> <b>S</b> to move the left paddle</span>
+    <span><b>Space</b> to serve</span>
+    <span>Two players: right paddle on <b>↑</b> <b>↓</b></span>
+    <span>Hit with the edge of the paddle for an angle</span>
+  </div>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="paddle.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elbow Room: a bike race where everyone fights dirty · Free Period by antibrand</title>
+<meta name="description" content="A free racing brawler on roads above the clouds, through a glowing forest and across the moon. Punch a witch, outrun a troll. No ads, no login.">
+<meta name="theme-color" content="#2a1f3d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<style>
+:root { --plum: #2a1f3d; --cream: #fff7ea; --coral: #ff7a59; --gold: #f6c445; }
+body { background: radial-gradient(120% 80% at 50% 0%, #ffd9c7 0%, #f7b7c4 38%, #8d6fb8 78%, #3b2a5c 100%) fixed; color: var(--plum); }
+body::before { opacity: 0; }
+.fp-crumb, .fp-crumb b, .fp-label { color: var(--plum); }
+.stage { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; border-radius: 22px; padding: 8px; background: var(--cream); box-shadow: 0 2px 0 var(--plum), 0 30px 70px -30px rgba(42,31,61,.7); border: 2px solid var(--plum); }
+canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px; background: #ffc3a0; touch-action: none; }
+.overlay, #panel { position: absolute; inset: 8px; border-radius: 15px; overflow: auto; }
+.overlay { display: grid; place-items: center; text-align: center; padding: 18px; background: linear-gradient(180deg, rgba(255,247,234,.0) 0%, rgba(255,247,234,.55) 45%, rgba(255,247,234,.9) 100%); }
+.overlay h1 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(3rem, 10vw, 6rem); margin: 0 0 8px; line-height: .9; color: var(--plum); letter-spacing: -.02em; text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(255,122,89,.5); }
+.overlay p { max-width: 30em; margin: 0 auto 18px; font-size: .92rem; line-height: 1.5; }
+.fp-hand { color: #c2456b; font-size: 1.15rem; }
+.btn { font-family: var(--mono); font-weight: 700; font-size: .82rem; padding: 11px 18px; border-radius: 999px; border: 2px solid var(--plum); background: #fff; color: var(--plum); cursor: pointer; box-shadow: 0 3px 0 var(--plum); transition: transform .08s, box-shadow .08s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--plum); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--plum); }
+.btn--go { background: var(--coral); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+#panel { background: var(--cream); padding: clamp(14px, 3vw, 30px); text-align: left; }
+.sheet { max-width: 860px; margin: 0 auto; }
+.sheet .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; position: sticky; top: calc(-1 * clamp(14px, 3vw, 30px)); background: var(--cream); padding: 6px 0 10px; z-index: 2; }
+.kicker { font-family: var(--hand); color: #c2456b; margin: 0; font-size: 1.05rem; }
+#panel h2 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 6px; line-height: 1; }
+.verdict { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 16px; max-width: 30em; }
+#panel h3 { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 22px 0 10px; opacity: .7; }
+.ledger { max-width: 380px; background: #fff; border: 2px solid var(--plum); border-radius: 14px; padding: 6px 14px; }
+.ledger p { display: flex; justify-content: space-between; margin: 0; padding: 7px 0; border-bottom: 1.5px dashed rgba(42,31,61,.2); font-size: .9rem; }
+.ledger p:last-child { border: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+.card { text-align: left; background: #fff; border: 2px solid var(--plum); border-radius: 16px; padding: 14px; color: var(--plum); cursor: pointer; display: flex; flex-direction: column; gap: 5px; font-family: var(--mono); box-shadow: 0 3px 0 var(--plum); transition: transform .1s; }
+.card:hover:not(:disabled) { transform: translateY(-2px) rotate(-.4deg); }
+.card i { display: block; width: 34px; height: 10px; border-radius: 5px; border: 1.5px solid var(--plum); }
+.card b { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; }
+.card span { font-size: .74rem; line-height: 1.45; opacity: .8; }
+.card em { font-style: normal; font-size: .78rem; margin-top: auto; padding-top: 6px; font-weight: 700; color: #c2456b; }
+.card.cur { background: #fff1d6; box-shadow: 0 3px 0 var(--coral); border-color: var(--coral); }
+.card:disabled { opacity: .45; cursor: not-allowed; }
+.road { min-height: 120px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.road span { opacity: .95; }
+.road--cloud { background: linear-gradient(160deg, #ff9a8b, #ffc3a0 60%, #fff4ef); color: var(--plum); text-shadow: none; }
+.road--shroom { background: radial-gradient(circle at 80% 20%, #ff7ad9 0 8%, transparent 9%), linear-gradient(160deg, #1b1040, #3b1f6b 60%, #1f3b3a); }
+.road--moon { background: radial-gradient(circle at 25% 30%, #3d7bd9 0 9%, transparent 10%), linear-gradient(160deg, #05060f, #1d2450 70%, #8e8aa3); }
+.cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.cast div { display: grid; grid-template-columns: 14px 1fr; gap: 2px 10px; font-size: .78rem; }
+.cast i { grid-row: span 2; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--plum); margin-top: 3px; }
+.cast b { font-family: var(--serif); font-weight: 500; font-size: 1rem; }
+.cast span { opacity: .78; line-height: 1.45; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px; margin: 22px auto 0; max-width: 1000px; font-size: .82rem; color: #fff; text-shadow: 0 1px 2px rgba(42,31,61,.4); }
+.keys b { background: #fff; color: var(--plum); text-shadow: none; border-radius: 6px; padding: 1px 6px; font-weight: 700; border: 1.5px solid var(--plum); }
+.pad { display: none; justify-content: space-between; gap: 12px; margin: 14px auto 0; max-width: 1000px; user-select: none; -webkit-user-select: none; }
+.pad > div { display: grid; gap: 8px; }
+.pad .steer { grid-template-columns: 76px 76px; grid-template-rows: 64px; align-content: end; }
+.pad .acts { grid-template-columns: repeat(2, 72px); grid-template-rows: 54px 54px; }
+.pad button { border: 2px solid var(--plum); background: var(--cream); color: var(--plum); border-radius: 16px; font-family: var(--mono); font-weight: 700; font-size: .78rem; touch-action: none; box-shadow: 0 3px 0 var(--plum); }
+.pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 var(--plum); background: #ffe2c9; }
+@media (pointer: coarse) { .pad { display: flex; } .keys { display: none; } }
+@media (max-width: 640px) {
+  .overlay p:not(.fp-hand) { display: none; }
+  .overlay h1 { font-size: 2.8rem; margin-bottom: 14px; }
+  .fp-top .fp-label { display: none; }
+}
+.turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; color: #fff; }
+@media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
+</style>
+</head>
+<body>
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <span class="fp-label">M for sound · P to pause</span>
+  </header>
+  <div class="stage">
+    <canvas id="game" width="640" height="360" aria-label="Elbow Room game"></canvas>
+    <div class="overlay" id="menu">
+      <div>
+        <p class="fp-hand">the witch on the broom started it</p>
+        <h1>Elbow Room</h1>
+        <p>Eight riders race across the clouds, through a forest that glows and over the moon. Everyone throws punches. Finish in the top three to open the next road, spend the prize on repairs and stay away from the Toll Troll when you crash.</p>
+        <button class="btn btn--go" id="start">Open the garage</button>
+      </div>
+    </div>
+    <div id="panel" hidden></div>
+  </div>
+  <p class="turn">plays better with your phone sideways</p>
+  <div class="pad" aria-hidden="true">
+    <div class="steer"><button data-k="left">◀</button><button data-k="right">▶</button></div>
+    <div class="acts"><button data-k="punch">Punch</button><button data-k="kick">Kick</button><button data-k="brake">Brake</button><button data-k="gas">Gas</button></div>
+  </div>
+  <div class="keys">
+    <span><b>↑</b> throttle <b>↓</b> brake</span>
+    <span><b>←</b> <b>→</b> steer</span>
+    <span><b>Space</b> punch whoever’s closest</span>
+    <span><b>K</b> kick, slower and meaner</span>
+    <span>Knock Granny Morwen off and her handbag is yours</span>
+    <span>Pink mushrooms on the road are springy</span>
+  </div>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="elbowroom.js"></script>
+</body>
+</html>

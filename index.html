@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free Period by antibrand: free daily puzzles and nostalgic games, no ads</title>
-<meta name="description" content="A daily sudoku, minesweeper and mini crossword, plus a bike brawler and a stepwell platformer. Free, no ads, no login.">
+<meta name="description" content="A daily mini crossword, sudoku, minesweeper and word game, plus a stepwell platformer, a bike brawler, Snake, table tennis and solitaire. Free, no ads, no login.">
 <meta property="og:title" content="Free Period by antibrand">
 <meta property="og:description" content="The games from the back of the computer lab. Free, no ads, no login.">
 <meta property="og:type" content="website">
@@ -28,8 +28,9 @@ section { padding: 30px 0 46px; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; border-bottom: 1.5px solid var(--text); padding-bottom: 10px; margin-bottom: 22px; }
 .sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; line-height: 1; }
 
-.today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-@media (max-width: 860px) { .today { grid-template-columns: 1fr; } }
+.today { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 1000px) { .today { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .today { grid-template-columns: 1fr; } }
 .card {
   position: relative; display: flex; flex-direction: column; gap: 10px; text-decoration: none; padding: 20px 20px 18px;
   background: #fffdf6; border: 1.5px solid var(--text); border-radius: 10px; min-height: 240px;
@@ -47,19 +48,21 @@ section { padding: 30px 0 46px; }
 .card .tick { position: absolute; top: 14px; right: 16px; font-family: var(--hand); color: var(--ok); font-size: 1.6rem; transform: rotate(-8deg); display: none; }
 .card.done .tick { display: block; }
 
-.cab { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 860px) { .cab { grid-template-columns: 1fr; } }
-.cab .card { min-height: 300px; color: #fff; border-color: var(--text); overflow: hidden; }
-.cab .card p { color: rgba(255,255,255,.78); }
-.cab .card .art { position: absolute; inset: 0; height: auto; margin: 0; z-index: 0; }
-.cab .card .art svg { width: 100%; height: 100%; }
-.cab .card > *:not(.art) { position: relative; z-index: 1; }
-.cab .card h3 { font-size: 2.6rem; }
-.cab .card .status { color: #fff; }
-.cab .stepwell { background: #2a1a3a; }
-.cab .ghat { background: #13352b; }
+.cab { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.cab .card { grid-column: span 2; min-height: 0; padding: 0; overflow: hidden; border-radius: 18px; }
+.cab .card.big { grid-column: span 3; }
+@media (max-width: 860px) { .cab { grid-template-columns: 1fr 1fr; } .cab .card, .cab .card.big { grid-column: span 1; } }
+@media (max-width: 600px) { .cab { grid-template-columns: 1fr; } }
+.cab .card .art { height: 190px; margin: 0; border-bottom: 1.5px solid var(--text); overflow: hidden; }
+.cab .card.big .art { height: 240px; }
+.cab .card .art svg { width: 100%; height: 100%; display: block; }
+.cab .card .txt { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.cab .card .fp-hand { margin: 0; font-size: 1.05rem; }
+.cab .card h3 { font-size: 2rem; }
+.cab .card.big h3 { font-size: 2.4rem; }
+.cab .card .status { margin-top: 8px; }
 
-.soon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.soon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 @media (max-width: 860px) { .soon { grid-template-columns: 1fr 1fr; } }
 .soon div { border: 1.5px dashed var(--pencil); border-radius: 10px; padding: 14px; min-height: 120px; }
 .soon b { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; display: block; margin-bottom: 4px; }
@@ -86,13 +89,13 @@ section { padding: 30px 0 46px; }
   <div class="hero">
     <p class="fp-hand">teacher’s absent. nobody’s checking.</p>
     <h1>Free <i>Period</i></h1>
-    <p class="lede">The games from the back of the computer lab, all on one page again. They’re free, they’ll stay free and nothing here will make you watch a video to unlock the next level.</p>
+    <p class="lede">The games from the back of the computer lab, together on one page again. They’re free and they’ll stay free. Nothing here makes you sit through a thirty-second ad for a game you’ll never download.</p>
     <span class="stamp">No ads · No login</span>
   </div>
 
   <section aria-labelledby="t-today">
     <div class="sec-head">
-      <h2 id="t-today">Today’s three</h2>
+      <h2 id="t-today">Today’s four</h2>
       <span class="streaks" id="streaks">Same boards for everyone. New ones at midnight, India time.</span>
     </div>
     <div class="today">
@@ -117,6 +120,13 @@ section { padding: 30px 0 46px; }
         <p>A fresh field daily. We open the first square so nobody loses on turn one.</p>
         <div class="status"><span class="go">Play →</span><span data-meta>~4 min</span></div>
       </a>
+      <a class="card" href="seventiles/" data-game="seventiles">
+        <span class="tick">done ✓</span>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 130 100"><g stroke="#1c1b20" stroke-width="2"><rect x="4" y="26" width="34" height="38" rx="5" fill="#fff3c4"/><rect x="48" y="16" width="34" height="38" rx="5" fill="#b9f3c8"/><rect x="92" y="30" width="34" height="38" rx="5" fill="#fff3c4"/></g><g font-family="Fraunces" font-size="24" fill="#1c1b20" text-anchor="middle"><text x="21" y="54">Q</text><text x="65" y="44">U</text><text x="109" y="58">I</text></g><g font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#1c1b20"><text x="30" y="60">10</text><text x="76" y="50">1</text><text x="120" y="64">1</text></g><rect x="28" y="76" width="74" height="14" rx="4" fill="#ff7a59"/><text x="65" y="86" font-family="JetBrains Mono" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">WORD ×3</text></svg></div>
+        <h3>Seven Tiles</h3>
+        <p>Seven letters, eight turns and the same tiles as everyone you’ll send your score to.</p>
+        <div class="status"><span class="go">Play →</span><span data-meta>~8 min</span></div>
+      </a>
     </div>
   </section>
 
@@ -126,19 +136,50 @@ section { padding: 30px 0 46px; }
       <span class="streaks">Bigger games. Keyboard or touch.</span>
     </div>
     <div class="cab">
-      <a class="card stepwell" href="stepwell/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2550"/><stop offset="1" stop-color="#d9854a"/></linearGradient></defs><rect width="400" height="300" fill="url(#sw)"/><g fill="#1f1330" opacity=".85"><path d="M0 300V250h60v-30h60v-30h60v-30h40v30h60v30h60v30h60v50z"/><path d="M180 160v-40h40v40" /></g><rect x="0" y="268" width="400" height="32" fill="#4fa3b8" opacity=".55"/><g stroke="#1f1330" stroke-width="5" stroke-linecap="round" fill="none"><path d="M205 118l-6 16M205 118l8 14M205 104v14M205 108l-10 6M205 108l10-8"/></g><circle cx="205" cy="98" r="6" fill="#1f1330"/></svg></div>
-        <span class="fp-hand" style="color:#ffd9a8">the water’s coming up</span>
-        <h3>Stepwell</h3>
-        <p>Climb out of a flooding stepwell before it fills. Ledges, loose stones, blades and guards who fence for a living.</p>
-        <div class="status"><span class="go">Play →</span><span>Platformer</span></div>
+      <a class="card big" href="stepwell/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="swg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8b8"/><stop offset="1" stop-color="#f7a98b"/></linearGradient><linearGradient id="swl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient></defs><rect width="480" height="240" fill="#f2bf8f"/><g fill="#d99a6c" opacity=".7"><path d="M20 70h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M20 150h96v-8H32v-8h72v-8H44v-8h48v-8H56v-6h24"/><path d="M212 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 70h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/><path d="M404 150h96v-8h-84v-8h72v-8h-60v-8h48v-8h-36v-6h24"/></g><g fill="#5fb8b0" opacity=".6"><path d="M140 70V44q18-22 36 0v26z"/><path d="M332 70V44q18-22 36 0v26z"/><path d="M140 150v-26q18-22 36 0v26z"/><path d="M332 150v-26q18-22 36 0v26z"/></g><path d="M60 0h70l190 240H230z" fill="url(#swl)"/><path d="M300 0h50l130 200v40h-40z" fill="url(#swl)"/><path d="M0 8q240 50 480 0" stroke="#3a2238" stroke-opacity=".45" fill="none"/><g fill="#ffb43b"><circle cx="40" cy="13" r="4"/><circle cx="100" cy="22" r="4" fill="#ff7a59"/><circle cx="160" cy="28" r="4"/><circle cx="220" cy="31" r="4"/><circle cx="280" cy="31" r="4" fill="#ff7a59"/><circle cx="340" cy="27" r="4"/><circle cx="400" cy="20" r="4"/><circle cx="450" cy="13" r="4" fill="#ff7a59"/></g><g stroke="#3a2238" stroke-width="2"><rect x="0" y="172" width="480" height="14" rx="3" fill="#e8a873"/></g><rect x="0" y="172" width="480" height="4" fill="#ffd2a1"/><path d="M0 214q30-6 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V240H0z" fill="#5fd0c6" opacity=".9"/><g fill="#ffb43b"><circle cx="90" cy="216" r="4"/><circle cx="260" cy="214" r="4" fill="#ff7a59"/><circle cx="400" cy="216" r="4"/></g><g stroke-linecap="round" stroke-linejoin="round"><path d="M182 118q-18 2-34 10" stroke="#3a2238" stroke-width="7" fill="none"/><path d="M182 118q-18 2-34 10" stroke="#ff7a59" stroke-width="4" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="9" fill="none"/><path d="M188 146l-10 26M188 146l12 24" stroke="#3a2238" stroke-width="6" fill="none"/><path d="M180 116h16l4 32h-24z" fill="#2fb5a6" stroke="#3a2238" stroke-width="2"/><path d="M196 122l18-14" stroke="#3a2238" stroke-width="8" fill="none"/><path d="M196 122l18-14" stroke="#2fb5a6" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#3a2238" stroke-width="5" fill="none"/><path d="M214 108l18-30" stroke="#f4f6fa" stroke-width="2.5" fill="none"/></g><circle cx="189" cy="104" r="8" fill="#c98a5e" stroke="#3a2238" stroke-width="2"/><path d="M181 102a8 8 0 0 1 16 0z" fill="#2a1a2a"/><g transform="translate(330 172)"><path d="M-8 0l2-26M8 0l-2-26" stroke="#3a2238" stroke-width="8" stroke-linecap="round"/><path d="M-8 0l2-26M8 0l-2-26" stroke="#6b5a44" stroke-width="5" stroke-linecap="round"/><path d="M-12-26h24l-2-34h-20z" fill="#c9b27a" stroke="#3a2238" stroke-width="2"/><path d="M-12-26q-6-18 0-34" fill="#c9b27a"/><circle cx="2" cy="-68" r="8" fill="#b67a54" stroke="#3a2238" stroke-width="2"/><ellipse cx="0" cy="-75" rx="9" ry="4" fill="#6b5a44" stroke="#3a2238" stroke-width="1.5"/><path d="M3-64q4-2 8 1" stroke="#2a1a2a" stroke-width="2.5" fill="none"/><g font-family="Kalam" font-weight="700" fill="#3a2238"><text x="12" y="-82" font-size="12">z</text><text x="20" y="-96" font-size="10" opacity=".6">z</text></g></g></svg></div>
+        <div class="txt">
+          <span class="fp-hand">closing time was an hour ago</span>
+          <h3>Stepwell</h3>
+          <p>Climb out of an 800-year-old stepwell before the monsoon fills it. The staff would still like to see your ticket.</p>
+          <div class="status"><span class="go">Play →</span><span>Platformer</span></div>
+        </div>
       </a>
-      <a class="card ghat" href="ghatroad/">
-        <div class="art" aria-hidden="true"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#2b5d4a"/><path d="M0 150q100-60 200-20t200-30v200H0z" fill="#1d4637"/><path d="M190 150h20l120 150H70z" fill="#3b3b40"/><path d="M199 150h2l14 150h-30z" fill="#e8d36a" opacity=".8"/><g fill="#13352b"><circle cx="40" cy="160" r="30"/><circle cx="360" cy="170" r="36"/></g><g transform="translate(185 215)"><rect x="-6" y="0" width="42" height="12" rx="6" fill="#ff7448"/><circle cx="0" cy="18" r="9" fill="#111"/><circle cx="32" cy="18" r="9" fill="#111"/><path d="M10 0l6-22h8l-2 22" fill="#111"/><circle cx="21" cy="-27" r="6" fill="#ffd400"/></g></svg></div>
-        <span class="fp-hand" style="color:#c9f2d8">kick first, apologize never</span>
-        <h3>Ghat Road</h3>
-        <p>A monsoon bike race down the hairpins. Elbow rivals into the ditch, dodge trucks, outrun the highway patrol.</p>
-        <div class="status"><span class="go">Play →</span><span>Racing brawler</span></div>
+      <a class="card big" href="elbowroom/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="erg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset=".6" stop-color="#ffc3a0"/><stop offset="1" stop-color="#ffe4c4"/></linearGradient><radialGradient id="ers" cx=".5" cy=".55" r=".4"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></radialGradient></defs><rect width="480" height="240" fill="url(#erg)"/><rect width="480" height="240" fill="url(#ers)"/><g fill="#a08cc8" opacity=".6"><ellipse cx="120" cy="60" rx="54" ry="17"/><path d="M70 58q-26-16-36-20l4 26q12 2 32-2z"/><ellipse cx="128" cy="72" rx="14" ry="4" transform="rotate(20 128 72)"/></g><circle cx="160" cy="56" r="2" fill="#3b2a5c"/><g><path d="M348 92h60l-26 30z" fill="#c68ba6"/><ellipse cx="378" cy="92" rx="32" ry="7" fill="#9fd8a8"/><rect x="370" y="78" width="13" height="11" fill="#fff6ea"/><path d="M367 79l9-8 9 8z" fill="#ff8fa3"/></g><g stroke="#2a1f3d" stroke-width="1.5"><circle cx="70" cy="110" r="13" fill="#4fd1c5"/><circle cx="430" cy="140" r="9" fill="#ff7ad9"/></g><g fill="#fff6f2"><circle cx="20" cy="130" r="26"/><circle cx="60" cy="126" r="22"/><circle cx="100" cy="132" r="26"/><circle cx="380" cy="132" r="26"/><circle cx="420" cy="126" r="22"/><circle cx="465" cy="130" r="26"/></g><rect y="130" width="480" height="110" fill="#fff4ef"/><path d="M226 130h28l170 110H56z" fill="#c9a7b8"/><path d="M226 130l-4 0-170 110h22zM254 130h4l170 110h-22z" fill="#ff8fa3"/><g fill="#fff"><path d="M239 136h2l3 14h-8z"/><path d="M237 162h6l5 26h-16z"/><path d="M235 202h10l6 38h-22z"/></g><g transform="translate(214 172)"><circle cx="-24" cy="-4" r="3" fill="#2a1f3d"/><path d="M-10 0h20l-2-12h-16z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-12-12h24l-2-18h-20z" fill="#8e5bd6" stroke="#2a1f3d" stroke-width="1.5"/><circle cy="-36" r="6" fill="#d9d4e6" stroke="#2a1f3d" stroke-width="1.5"/><path d="M-11-38h22l-8-20z" fill="#2a1f3d"/></g><g transform="translate(240 236)"><rect x="-7" y="-26" width="14" height="26" rx="5" fill="#1d1828"/><path d="M-20-22h40l-6-20h-28z" fill="#ff7a59" stroke="#2a1f3d" stroke-width="2"/><path d="M-16-42h32l-3-30q-13-6-26 0z" fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"/><rect x="-14" y="-62" width="28" height="5" fill="#ff7a59"/><circle cy="-84" r="13" fill="#2a1f3d"/><path d="M-13-86a13 13 0 0 1 26 0z" fill="#ff7a59"/><path d="M8-72q18-2 32 6" stroke="#ff5fa2" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg></div>
+        <div class="txt">
+          <span class="fp-hand">the witch on the broom started it</span>
+          <h3>Elbow Room</h3>
+          <p>A bike race over the clouds, through a glowing forest and across the moon, against seven riders who all throw punches. Granny Morwen throws the handbag.</p>
+          <div class="status"><span class="go">Play →</span><span>Racing brawler</span></div>
+        </div>
+      </a>
+      <a class="card" href="snake/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#bfe3d2"/><g transform="rotate(-8 160 95)"><rect x="104" y="18" width="112" height="190" rx="30" fill="#2fb5a6" stroke="#2a1f3d" stroke-width="2.5"/><rect x="118" y="40" width="84" height="70" rx="8" fill="#263022" stroke="#2a1f3d" stroke-width="2"/><rect x="124" y="46" width="72" height="58" rx="3" fill="#b8d48a"/><g fill="#22301a"><rect x="132" y="80" width="8" height="8"/><rect x="140" y="80" width="8" height="8"/><rect x="148" y="80" width="8" height="8"/><rect x="148" y="72" width="8" height="8"/><rect x="148" y="64" width="8" height="8"/><rect x="156" y="64" width="8" height="8"/><rect x="164" y="64" width="8" height="8"/><path d="M182 60h2v8h-2zM179 63h8v2h-8z"/></g><g fill="#fff7ea" stroke="#2a1f3d" stroke-width="2"><rect x="122" y="124" width="22" height="14" rx="7"/><rect x="149" y="124" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="176" y="124" width="22" height="14" rx="7"/><rect x="122" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/><rect x="149" y="144" width="22" height="14" rx="7"/><rect x="176" y="144" width="22" height="14" rx="7" fill="#ffe7b3"/></g></g><g font-family="Kalam" font-size="15" fill="#c2456b"><text x="222" y="40">Mom calling…</text></g></svg></div>
+        <div class="txt">
+          <span class="fp-hand">it’s your dad’s phone, technically</span>
+          <h3>Snake</h3>
+          <p>On the family phone. The battery is dying and your mom is about to call.</p>
+          <div class="status"><span class="go">Play →</span><span>Arcade</span></div>
+        </div>
+      </a>
+      <a class="card" href="paddle/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#e9b77f"/><g stroke="#c98e5d" stroke-opacity=".5"><path d="M0 22h320M0 44h320M0 66h320M0 88h320M0 110h320M0 132h320M0 154h320M0 176h320"/></g><rect x="56" y="34" width="208" height="122" rx="5" fill="#2f8fb5" stroke="#2a1f3d" stroke-width="2.5"/><rect x="61" y="39" width="198" height="112" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M61 95h198" stroke="#fff" stroke-width="1.2"/><rect x="158" y="28" width="4" height="134" fill="#fff"/><g stroke="#2a1f3d" stroke-width="2"><rect x="6" y="72" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="40" cy="76" r="17" fill="#e5484d"/><rect x="290" y="112" width="24" height="10" rx="4" fill="#b07a4a"/><circle cx="280" cy="117" r="17" fill="#2a2a33"/></g><ellipse cx="206" cy="80" rx="5" ry="3.5" fill="#2a1f3d" opacity=".3"/><circle cx="202" cy="70" r="5" fill="#fffaf0" stroke="#2a1f3d" stroke-width="1.5"/></svg></div>
+        <div class="txt">
+          <span class="fp-hand">the gym is free until four</span>
+          <h3>Paddle</h3>
+          <p>Table tennis against Coach, who has never once agreed a point was fair. Or bring a friend to the same keyboard.</p>
+          <div class="status"><span class="go">Play →</span><span>Sports</span></div>
+        </div>
+      </a>
+      <a class="card" href="solitaire/">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice"><rect width="320" height="190" fill="#1f7f74"/><g stroke="#2a1f3d" stroke-width="2"><g transform="rotate(-14 120 120)"><rect x="96" y="60" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(-4 150 120)"><rect x="128" y="54" width="62" height="86" rx="7" fill="#fffaf0"/></g><g transform="rotate(8 180 120)"><rect x="160" y="56" width="62" height="86" rx="7" fill="#fffaf0"/></g><rect x="28" y="30" width="50" height="70" rx="6" fill="#ff7a59"/></g><g font-family="Fraunces" fill="#d6334f" font-size="20"><text x="104" y="84" transform="rotate(-14 120 120)">A</text><text x="174" y="80" transform="rotate(8 180 120)" fill="#2a1f3d">K</text></g><g font-family="Fraunces" font-size="34" text-anchor="middle"><text x="160" y="112" fill="#d6334f">♥</text><text x="194" y="120" fill="#2a1f3d" transform="rotate(8 180 120)">♠</text></g><g transform="translate(262 150)"><circle r="16" fill="#f6c445" stroke="#2a1f3d" stroke-width="2"/><text y="4" font-family="JetBrains Mono" font-size="9" font-weight="700" text-anchor="middle" fill="#2a1f3d">PC 7</text></g></svg></div>
+        <div class="txt">
+          <span class="fp-hand">computer 6, by the window</span>
+          <h3>Solitaire</h3>
+          <p>Klondike with undo, draw one or three and a kid at the next computer who won’t stop helping.</p>
+          <div class="status"><span class="go">Play →</span><span>Cards</span></div>
+        </div>
       </a>
     </div>
   </section>
@@ -146,10 +187,9 @@ section { padding: 30px 0 46px; }
   <section aria-labelledby="t-soon">
     <div class="sec-head"><h2 id="t-soon">In the works</h2><span class="streaks">Want one sooner? Write to hello@antibrand.in</span></div>
     <div class="soon">
-      <div><b>Paddle</b><span>Table tennis for two people sharing one keyboard and a grudge.</span></div>
-      <div><b>Snake</b><span>On a green screen the size of your dad’s old phone.</span></div>
-      <div><b>Seven Tiles</b><span>A word game with a rack, a board and bonus squares. Our own rules.</span></div>
-      <div><b>Solitaire</b><span>For the cyber cafe hour you paid for and didn’t use.</span></div>
+      <div><b>Last Bench</b><span>Pinball built into a school desk. The compass is a flipper.</span></div>
+      <div><b>Fleet</b><span>Battleships for two people and one phone. Look away when it isn’t your turn.</span></div>
+      <div><b>Stack</b><span>Falling blocks. Clearing a line sounds like the bell before lunch.</span></div>
     </div>
   </section>
 
@@ -182,12 +222,12 @@ section { padding: 30px 0 46px; }
     if (r) {
       doneCount++;
       card.classList.add('done');
-      card.querySelector('.go').textContent = 'Done in ' + FP.fmtTime(r.time);
+      card.querySelector('.go').textContent = r.score != null ? r.score + ' points' : 'Done in ' + FP.fmtTime(r.time);
       card.querySelector('[data-meta]').textContent = s > 1 ? s + '-day streak' : 'see it again →';
     } else if (s) card.querySelector('[data-meta]').textContent = s + '-day streak, keep it';
   });
-  if (doneCount === 3) document.getElementById('streaks').textContent = 'All three done. Go outside. Or don’t.';
-  else if (doneCount) document.getElementById('streaks').textContent = doneCount + ' of 3 done today. New boards at midnight, India time.';
+  if (doneCount === 4) document.getElementById('streaks').textContent = 'All four done. The bell hasn’t even gone yet.';
+  else if (doneCount) document.getElementById('streaks').textContent = doneCount + ' of 4 done today. New boards at midnight, India time.';
 })();
 </script>
 </body>

@@ -2,6 +2,9 @@
    Pseudo-3D road, eight riders, three worlds. Everything is drawn in code. */
 (function () {
   const W = 640, H = 360;
+  // ?attract runs a hands-free demo for previews elsewhere: no sound, no saving, the bike rides itself
+  const ATTRACT = /[?&]attract\b/.test(location.search);
+  if (ATTRACT) document.documentElement.classList.add('attract');
   const cv = document.getElementById('game'), ctx = cv.getContext('2d');
   function fit() { const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
   fit(); addEventListener('resize', fit);
@@ -22,7 +25,7 @@
   const pressed = k => { const v = hit[k]; hit[k] = false; return v; };
 
   // ---------- sound ----------
-  let actx = null, muted = FP.load('elbow:muted', false), engine = null;
+  let actx = null, muted = ATTRACT || FP.load('elbow:muted', false), engine = null;
   function sfx(type) {
     if (muted || !actx) return;
     try {
@@ -92,8 +95,8 @@
   const PRIZES = [3000, 2000, 1400, 900, 500, 200, 0, 0];
 
   // ---------- save ----------
-  const S = Object.assign({ money: 1000, bike: 'puddle', owned: ['puddle'], damage: 0, track: 0, unlocked: 1, wins: 0, races: 0 }, FP.load('elbow:save', {}));
-  const persist = () => FP.save('elbow:save', S);
+  const S = Object.assign({ money: 1000, bike: 'puddle', owned: ['puddle'], damage: 0, track: 0, unlocked: 1, wins: 0, races: 0 }, ATTRACT ? { bike: 'comet' } : FP.load('elbow:save', {}));
+  const persist = () => { if (!ATTRACT) FP.save('elbow:save', S); };
   const bikeOf = id => BIKES.find(b => b.id === id) || BIKES[0];
 
   // ---------- track ----------
@@ -171,7 +174,8 @@
       cars.push({ z: 3000 + R() * (trackLen - 6000), x: oncoming ? 0.3 + R() * 0.45 : -(0.25 + R() * 0.5), speed: oncoming ? -(2500 + R() * 2500) : 2000 + R() * 2500, oncoming, hue: R(), kind: vehicleKind(oncoming, R) });
     }
     troll = { kind: 'tolltroll', name: 'The Toll Troll', color: '#6b8f4e', z: -2000, x: 0, speed: 0, top: 12000, hp: 160, maxhp: 160, crash: 0, attack: null, cool: 3, lane: 0, dmg: 14, wind: 0.4, taunts: ['Toll!', 'Five coins!', 'Exact change only!'], active: false, sayT: 0, say: '', hitT: 0 };
-    race = { t: 0, countdown: 3.2, place: 8, trollWarned: false };
+    race = { t: 0, countdown: ATTRACT ? 0.01 : 3.2, place: 8, trollWarned: false };
+    if (ATTRACT) { P.speed = bike.top * 0.55; P.z = 300; }
     mode = 'race'; results = null; confetti = [];
     say(T.name + '. ' + T.note);
   }
@@ -195,6 +199,7 @@
     toastT = Math.max(0, toastT - dt);
     if (race.countdown > 0) { race.countdown -= dt; if (race.countdown <= 0) sfx('horn'); return; }
     race.t += dt;
+    if (ATTRACT) { if (race.t > 15) { S.track = (S.track + 1) % TRACKS.length; S.damage = 0; newRace(); return; } autopilot(); }
     const b = P.bike, seg = segAt(P.z + PLAYER_Z), sp = P.speed / b.top;
     // ---- you ----
     P.air = Math.max(0, P.air - dt); P.slow = Math.max(0, P.slow - dt);
@@ -268,6 +273,22 @@
     if (P.z >= trackLen - SEG * 11) endRace('finished');
     if (S.damage >= 100) endRace('wrecked');
     engineHum(P.speed / b.top);
+  }
+  // demo driver: hold the gas, pick the clearest lane ahead, swing at anyone in reach
+  let apLane = -0.3, apSwing = 0;
+  function autopilot() {
+    keys.gas = true; keys.brake = false;
+    // keep the pack around: anyone left far behind rejoins up the road, so there's always someone to pass and punch
+    for (const r of rivals) if (r.crash <= 0 && r.z < P.z - 900) { r.z = P.z + 1300 + Math.random() * 1500; r.x = r.lane = (Math.random() - 0.5) * 1.2; r.speed = r.top * 0.6; r.hp = Math.max(r.hp, r.maxhp * 0.6); }
+    const lanes = [-0.65, -0.25, 0.15, 0.55], danger = lanes.map(() => 0);
+    const near = (x, z, w) => { const dz = z - P.z; if (dz < 0 || dz > 2600) return; lanes.forEach((l, i) => { if (Math.abs(l - x) < w) danger[i] += 3000 - dz; }); };
+    for (const c of cars) near(c.x, c.z, 0.42);
+    for (let n = 0; n < 14; n++) { const sg = segAt(P.z + PLAYER_Z + n * SEG); for (const h of sg.hazards) if (!h.used && h.kind !== 'pad') near(h.x, P.z + n * SEG, 0.3); }
+    let best = 0; lanes.forEach((l, i) => { const d = danger[i] + Math.abs(l - P.x) * 400; if (d < danger[best] + Math.abs(lanes[best] - P.x) * 400) best = i; });
+    if (danger[lanes.indexOf(apLane)] === undefined || danger[lanes.indexOf(apLane)] > danger[best] + 200) apLane = lanes[best];
+    const d = apLane - P.x; keys.left = d < -0.06; keys.right = d > 0.06;
+    apSwing -= 1 / 60;
+    if (apSwing <= 0 && !P.attack && riders().some(r => r.crash <= 0 && !r.finished && reach(P, r))) { hit[Math.random() < 0.6 ? 'punch' : 'kick'] = true; apSwing = 0.5; }
   }
   const CRASH_LINES = {
     coach: 'Rear-ended a pumpkin coach. Someone inside screamed about midnight.',
@@ -361,6 +382,7 @@
 
   function endRace(how) {
     if (mode !== 'race') return;
+    if (ATTRACT) { S.damage = 0; S.track = (S.track + 1) % TRACKS.length; newRace(); return; }
     mode = 'results';
     const place = race.place;
     const prize = how === 'finished' ? PRIZES[place - 1] : 0;
@@ -871,7 +893,7 @@
     }
     if (T.id === 'cloud') { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,200,180,.12)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
     for (const c of confetti) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r); ctx.fillStyle = c.c; ctx.fillRect(-3, -1.5, 6, 3); ctx.restore(); }
-    if (mode === 'race') drawHUD();
+    if (mode === 'race' && !ATTRACT) drawHUD();
   }
 
   let last = performance.now(), acc = 0;
@@ -886,6 +908,7 @@
   // the title screen previews whichever road you last chose
   T = TRACKS[S.track] || TRACKS[0]; buildTrack(T);
   P = { z: 0, x: 0, speed: 6000, bike: bikeOf(S.bike), lean: 0, hp: 100, air: 0, wobble: 0, hitFlash: 0 };
+  if (ATTRACT) { S.track = 0; newRace(); }
   requestAnimationFrame(frame);
   window.__elbow = { get P() { return P; }, get rivals() { return rivals; }, get mode() { return mode; }, get race() { return race; }, newRace, S, end: endRace };
 })();

@@ -74,6 +74,12 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px;
 }
 .turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; color: #fff; }
 @media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
+/* ?attract: the bare road, for previews on other pages */
+html.attract, html.attract body { margin: 0; height: 100%; overflow: hidden; background: #3b2a5c; }
+html.attract body > *:not(.fp-wrap), html.attract .fp-wrap > *:not(.stage), html.attract .stage > *:not(canvas) { display: none !important; }
+html.attract .fp-wrap { padding: 0; max-width: none; }
+html.attract .stage { position: fixed; inset: 0; max-width: none; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; }
+html.attract canvas { width: 100%; height: calc(100% + 2px); aspect-ratio: auto; object-fit: cover; border-radius: 0; }
 </style>
 <!-- seo -->
 <link rel="canonical" href="https://antibrand.in/freeperiod/elbowroom/">

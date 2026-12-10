@@ -11,7 +11,7 @@ No ads, no login. Scores and streaks live in the visitor's browser. It's served 
 - `seventiles/words.js` is the word list for Seven Tiles, generated from word frequency data and two open dictionaries. It's generous on purpose.
 - `mini/puzzles.js` holds the crosswords (32 so far). Add a new one to the end of the list. They run one per day, in order, then loop. The back of the notebook only shows puzzles that have already been a daily.
 - `stepwell/` is the platformer. Levels are plain text in `stepwell/levels.js`, with a key at the top of the file.
-- `elbowroom/` is the bike racer. Bikes, roads, rivals and their lines sit at the top of `elbowroom/elbowroom.js`.
+- `elbowroom/` is the bike racer. Bikes, roads, rivals and their lines sit at the top of `elbowroom/elbowroom.js`. Add `?attract` to the URL for a hands-free demo with no sound and no saving. The antibrand.in home page embeds it.
 - `snake/`, `paddle/` and `solitaire/` are the smaller cabinet games. The jokes (the calls, Coach, the kid at PC 7) live in each game's script as plain lists of lines.
 
 Every link is relative, so the site works at a subdomain or under a folder like `antibrand.in/freeperiod/`.

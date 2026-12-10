@@ -2,7 +2,7 @@
    You start at the bottom and climb out the top.
    Key:  ' ' air   '-' floor   '#' stone   '@' start   '>' way out
          '^' spikes   '~' loose stone   '|' slicer   'h' water jar (heal)   'H' big jar (+1 max)
-         'w' talwar   'G' guard   'C' captain   'a'/'b' pressure plate that opens gate 'A'/'B' */
+         'w' sword    'G' guard   'C' captain   'a'/'b' pressure plate that opens gate 'A'/'B' */
 window.STEPWELL_LEVELS = [
   {
     name: 'The Lower Steps',

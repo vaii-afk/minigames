@@ -4,47 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stepwell: climb out before the monsoon fills it · Free Period by antibrand</title>
-<meta name="description" content="A free cinematic platformer. Climb out of a flooding stepwell past loose stones, slicers and sword-fighting guards. No ads, no login.">
-<meta name="theme-color" content="#1a1024">
+<meta name="description" content="A free platformer. Climb out of an 800-year-old stepwell past loose stones, blades and staff who want to see your ticket. No ads, no login.">
+<meta name="theme-color" content="#f7b79a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <style>
-body { background: #1a1024; color: #f1e6d6; }
-body::before { opacity: .25; }
-.fp-crumb, .fp-crumb b { color: #e9dcc8; }
-.stage { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; }
-canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 6px; background: #140c1e; box-shadow: 0 30px 80px -40px #000; touch-action: none; image-rendering: auto; }
-#menu { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,12,30,.72); border-radius: 6px; text-align: center; padding: 20px; }
-#menu h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 8vw, 5rem); margin: 4px 0 6px; line-height: 1; color: #ffe9c8; }
-#menu p { max-width: 30em; margin: 0 auto 18px; color: #d8c8b4; font-size: .9rem; }
-#menu .fp-hand { color: #ffd9a8; }
-#menu .fp-btn { background: transparent; color: #ffe9c8; border-color: #ffe9c8; margin: 4px; }
-#menu .fp-btn--ink { background: #ff7448; border-color: #ff7448; color: #1c1b20; }
-.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 24px; margin: 22px auto 0; max-width: 1000px; font-size: .82rem; color: #cbb9a2; }
-.keys b { color: #ffe9c8; font-weight: 500; }
+:root { --plum: #3a2238; --cream: #fff4e2; --coral: #ff7a59; }
+body { background: radial-gradient(120% 90% at 50% 0%, #ffe3c4 0%, #f7b79a 45%, #d9837a 80%, #8a4a6a 100%) fixed; color: var(--plum); }
+body::before { opacity: 0; }
+.fp-crumb, .fp-crumb b, .fp-label { color: var(--plum); }
+.stage { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 8px; background: var(--cream); border: 2px solid var(--plum); border-radius: 22px; box-shadow: 0 3px 0 var(--plum), 0 30px 70px -30px rgba(58,34,56,.7); }
+canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 15px; background: #f7a98b; touch-action: none; }
+#menu { position: absolute; inset: 8px; display: grid; place-items: center; border-radius: 15px; text-align: center; padding: 20px; background: linear-gradient(180deg, rgba(255,244,226,.1), rgba(255,244,226,.88) 55%); }
+#menu h1 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(3rem, 10vw, 6rem); margin: 0 0 8px; line-height: .9; letter-spacing: -.02em; text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(47,181,166,.45); }
+#menu p { max-width: 30em; margin: 0 auto 18px; font-size: .92rem; line-height: 1.5; }
+#menu .fp-hand { color: #c2456b; font-size: 1.15rem; }
+.btn { font-family: var(--mono); font-weight: 700; font-size: .82rem; padding: 11px 18px; border-radius: 999px; border: 2px solid var(--plum); background: #fff; color: var(--plum); cursor: pointer; box-shadow: 0 3px 0 var(--plum); margin: 4px; transition: transform .08s, box-shadow .08s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--plum); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--plum); }
+.btn--go { background: #2fb5a6; color: #fff; }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px 24px; margin: 22px auto 0; max-width: 1000px; font-size: .82rem; color: #fff; text-shadow: 0 1px 2px rgba(58,34,56,.45); }
+.keys b { background: #fff; color: var(--plum); text-shadow: none; border-radius: 6px; padding: 1px 6px; font-weight: 700; border: 1.5px solid var(--plum); }
 .pad { display: none; justify-content: space-between; gap: 12px; margin: 14px auto 0; max-width: 1000px; user-select: none; -webkit-user-select: none; }
 .pad > div { display: grid; gap: 8px; }
 .pad .dpad { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(2, 56px); }
 .pad .acts { grid-template-columns: repeat(2, 72px); grid-template-rows: 56px 56px; align-content: end; }
-.pad button { border: 1.5px solid #e9dcc8; background: rgba(255,255,255,.04); color: #ffe9c8; border-radius: 12px; font-family: var(--mono); font-size: .8rem; touch-action: none; }
-.pad button.on { background: rgba(255,233,200,.25); }
+.pad button { border: 2px solid var(--plum); background: var(--cream); color: var(--plum); border-radius: 16px; font-family: var(--mono); font-weight: 700; font-size: .8rem; touch-action: none; box-shadow: 0 3px 0 var(--plum); }
+.pad button.on { transform: translateY(2px); box-shadow: 0 1px 0 var(--plum); background: #ffe2c9; }
 .pad [data-k="up"] { grid-column: 2; grid-row: 1; } .pad [data-k="left"] { grid-column: 1; grid-row: 2; } .pad [data-k="down"] { grid-column: 2; grid-row: 2; } .pad [data-k="right"] { grid-column: 3; grid-row: 2; }
 @media (pointer: coarse) { .pad { display: flex; } .keys { display: none; } }
-@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
-  .fp-top, .fp-game__head { display: none; }
-  .wrapper { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
-  .stage { max-height: 92vh; width: auto; }
-  canvas { height: 92vh; width: auto; }
-}
-
 @media (max-width: 640px) {
-  #menu p:not(.fp-hand), .overlay p:not(.fp-hand) { display: none; }
-  #menu h1, .overlay h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  #menu p:not(.fp-hand) { display: none; }
+  #menu h1 { font-size: 2.8rem; margin-bottom: 14px; }
   .fp-top .fp-label { display: none; }
 }
-.turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; opacity: .8; }
+.turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; color: #fff; }
 @media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
 </style>
 </head>
@@ -52,17 +48,17 @@ canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 6p
 <div class="fp-wrap fp-game">
   <header class="fp-top">
     <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
-    <span class="fp-label" style="color:#cbb9a2">M for sound · P to pause</span>
+    <span class="fp-label">M for sound · P to pause</span>
   </header>
   <div class="stage">
     <canvas id="game" width="640" height="404" aria-label="Stepwell game"></canvas>
     <div id="menu">
       <div>
-        <p class="fp-hand">the water’s coming up</p>
+        <p class="fp-hand">closing time was an hour ago</p>
         <h1>Stepwell</h1>
-        <p>You fell asleep at the bottom of the old stepwell. Now the monsoon is filling it and the guards who keep it would rather you didn’t leave. You have twenty-five minutes to climb three levels out.</p>
-        <button class="fp-btn fp-btn--ink" id="start">Start climbing</button>
-        <button class="fp-btn" id="continue" hidden>Continue</button>
+        <p>You dozed off at the bottom of an 800-year-old stepwell. It’s past closing, the monsoon is filling it and the staff would very much like to see your ticket. You have twenty-five minutes to climb three levels.</p>
+        <button class="btn btn--go" id="start">Start climbing</button>
+        <button class="btn" id="continue" hidden>Continue</button>
       </div>
     </div>
   </div>
@@ -76,7 +72,7 @@ canvas { display: block; width: 100%; aspect-ratio: 640 / 404; border-radius: 6p
     <span><b>↑</b> climb, jump, or block a swing</span>
     <span><b>↓</b> lower yourself off a ledge, or let go</span>
     <span><b>Shift</b> tiptoe to the edge, past spikes</span>
-    <span><b>Space</b> strike with the talwar</span>
+    <span><b>Space</b> strike, once you find a sword</span>
     <span><b>Run + ↑</b> leaps two squares</span>
   </div>
 </div>

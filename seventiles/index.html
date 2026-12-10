@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seven Tiles: a daily word game, free and ad-free · Free Period by antibrand</title>
+<meta name="description" content="Eight turns, seven letters at a time and the same tiles for everyone today. Build words, chase the bonus squares, share your score. No ads, no login.">
+<meta name="theme-color" content="#f3e1c7">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<link rel="stylesheet" href="../assets/cabinet.css">
+<style>
+body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #fff7ea 0%, #f3e1c7 50%, #d9a77b 100%); --keys: var(--plum); }
+.st { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 34px; align-items: start; max-width: 1000px; margin: 0 auto; }
+@media (max-width: 860px) { .st { grid-template-columns: 1fr; gap: 16px; } }
+.boardwrap { background: var(--cream); border: 2px solid var(--plum); border-radius: 20px; padding: 10px; box-shadow: 0 3px 0 var(--plum), 0 30px 60px -30px rgba(42,31,61,.6); }
+#board { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; aspect-ratio: 1; user-select: none; -webkit-user-select: none; }
+.sq { position: relative; border-radius: 8px; background: #efe2cc; display: grid; place-items: center; font-family: var(--mono); font-size: clamp(.42rem, 1.5vw, .58rem); font-weight: 700; color: rgba(42,31,61,.55); cursor: pointer; letter-spacing: .02em; text-align: center; line-height: 1.05; }
+.sq.dl { background: #bfe6f5; } .sq.tl { background: #6fb7e6; color: #fff; }
+.sq.dw { background: #ffd0c2; } .sq.tw { background: #ff7a59; color: #fff; }
+.sq.ctr { background: #ffd0c2; font-size: 1.1rem; color: #c2456b; }
+.tile { position: absolute; inset: 0; border-radius: 8px; background: #fff3c4; border: 1.5px solid var(--plum); box-shadow: 0 2px 0 var(--plum); display: grid; place-items: center; font-family: var(--serif); font-weight: 500; font-size: clamp(1rem, 4.4vw, 1.6rem); color: var(--plum); }
+.tile b { position: absolute; right: 4px; bottom: 1px; font-family: var(--mono); font-size: clamp(.45rem, 1.3vw, .6rem); font-weight: 700; }
+.tile.new { background: #b9f3c8; }
+.tile.last { background: #ffe28a; }
+.rack { display: flex; gap: 8px; justify-content: center; margin: 14px 0 6px; min-height: 58px; }
+.rack .tile { position: relative; width: 52px; height: 56px; cursor: pointer; transition: transform .1s; font-size: 1.7rem; }
+.rack .tile.sel { transform: translateY(-8px); background: #ffe28a; box-shadow: 0 6px 0 var(--plum); }
+.rack .tile.swap { background: #ffc2c2; }
+.rack .tile.gone { visibility: hidden; }
+@media (max-width: 420px) { .rack { gap: 5px; } .rack .tile { width: 42px; height: 48px; font-size: 1.4rem; } }
+.acts { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.side h1 { margin: 0 0 6px; }
+.side .lede { font-size: .9rem; line-height: 1.55; max-width: 30em; }
+.score { display: flex; gap: 22px; margin: 16px 0; font-family: var(--mono); font-size: .8rem; }
+.score b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.4rem; line-height: 1; }
+.preview { min-height: 1.6em; font-family: var(--hand); font-size: 1.15rem; color: #c2456b; margin: 0 0 10px; }
+.log { list-style: none; padding: 0; margin: 0; font-family: var(--mono); font-size: .8rem; }
+.log li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1.5px dashed rgba(42,31,61,.2); max-width: 340px; }
+.log li span { opacity: .7; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-family: var(--mono); font-size: .68rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(42,31,61,.3); }
+</style>
+</head>
+<body class="cab">
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <span class="fp-label" id="dayLabel"></span>
+  </header>
+  <div class="st">
+    <div>
+      <div class="boardwrap"><div id="board"></div></div>
+      <div class="rack" id="rack"></div>
+      <div class="acts">
+        <button class="btn btn--go" id="play">Play word</button>
+        <button class="btn" id="recall">Take back</button>
+        <button class="btn" id="shuffle">Shuffle</button>
+        <button class="btn" id="swap">Swap tiles</button>
+      </div>
+    </div>
+    <div class="side">
+      <p class="fp-hand">same tiles for everyone today</p>
+      <h1 class="cab-title" style="--shadow: rgba(111,183,230,.55)">Seven Tiles</h1>
+      <p class="lede">Eight turns to score as much as you can. Words read left to right or top to bottom, the first one covers the star and every word after that has to touch the board. Use all seven tiles in one turn for 30 extra points.</p>
+      <div class="score"><span>Score<b id="total">0</b></span><span>Turn<b id="turn">1/8</b></span><span>Tiles left<b id="bag">0</b></span></div>
+      <p class="preview" id="preview"></p>
+      <ol class="log" id="log"></ol>
+      <div class="legend"><span><i style="background:#bfe6f5"></i>letter ×2</span><span><i style="background:#6fb7e6"></i>letter ×3</span><span><i style="background:#ffd0c2"></i>word ×2</span><span><i style="background:#ff7a59"></i>word ×3</span></div>
+    </div>
+  </div>
+  <div class="keys">
+    <span>Tap a tile, then a square</span>
+    <span>Tap a placed tile to take it back</span>
+    <span>Or type letters after tapping a square</span>
+    <span><b>Enter</b> plays · <b>Esc</b> takes back</span>
+  </div>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="words.js"></script>
+<script src="seventiles.js"></script>
+</body>
+</html>

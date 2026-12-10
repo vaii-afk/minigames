@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solitaire, free and ad-free · Free Period by antibrand</title>
+<meta name="description" content="Klondike solitaire, draw one or draw three, with undo and a stranger at the next computer who keeps giving advice. No ads, no login.">
+<meta name="theme-color" content="#d9cdb4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/arcade.css">
+<link rel="stylesheet" href="../assets/cabinet.css">
+<style>
+body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #fbf3e2 0%, #e7d8bb 50%, #b9a27a 100%); --keys: var(--plum); }
+.monitor { max-width: 1000px; margin: 0 auto; background: #efe4cc; border: 2.5px solid var(--plum); border-radius: 26px; padding: 14px 14px 18px; box-shadow: 0 4px 0 var(--plum), 0 40px 60px -30px rgba(42,31,61,.6), inset 0 3px 0 rgba(255,255,255,.6); }
+.bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff7ea; border: 2px solid var(--plum); border-bottom: 0; border-radius: 14px 14px 0 0; padding: 7px 10px; font-family: var(--mono); font-size: .74rem; }
+.bar .dots { display: flex; gap: 5px; margin-right: 4px; } .bar .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--plum); }
+.bar .dots i:nth-child(1) { background: #ff7a59; } .bar .dots i:nth-child(2) { background: #f6c445; } .bar .dots i:nth-child(3) { background: #3ccf91; }
+.bar .grow { flex: 1; }
+.bar .meter { font-weight: 700; }
+.bar .cafe { background: #2a1f3d; color: #b9f3c8; border-radius: 7px; padding: 3px 8px; font-weight: 700; letter-spacing: .04em; }
+.bar .btn { margin: 0; }
+#felt { position: relative; background: radial-gradient(120% 90% at 50% 20%, #2fa594 0%, #1f7f74 70%, #186a62 100%); border: 2px solid var(--plum); border-radius: 0 0 14px 14px; min-height: 560px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.slot { position: absolute; border: 2px dashed rgba(255,255,255,.35); border-radius: 9px; }
+.slot.found::after { content: attr(data-s); position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; color: rgba(255,255,255,.3); }
+.slot.stock { cursor: pointer; } .slot.stock::after { content: '↻'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.8rem; color: rgba(255,255,255,.45); }
+.card { position: absolute; border-radius: 9px; background: #fffaf0; border: 1.5px solid var(--plum); box-shadow: 0 2px 0 rgba(42,31,61,.35); transition: left .16s ease, top .16s ease; cursor: pointer; font-family: var(--serif); }
+.card.drag { transition: none; z-index: 1000 !important; box-shadow: 0 14px 24px -8px rgba(0,0,0,.45); }
+.card .tl, .card .br { position: absolute; line-height: .9; font-weight: 500; text-align: center; }
+.card .tl { top: 5%; left: 7%; } .card .br { bottom: 5%; right: 7%; transform: rotate(180deg); }
+.card .tl small, .card .br small { display: block; font-size: .8em; }
+.card .mid { position: absolute; inset: 0; display: grid; place-items: center; }
+.card.red { color: #d6334f; } .card.blk { color: var(--plum); }
+.card.back { background: repeating-linear-gradient(45deg, #ff7a59 0 6px, #ff9a7c 6px 12px); }
+.card.back::after { content: 'FP'; position: absolute; inset: 14%; border: 1.5px solid #fff; border-radius: 6px; display: grid; place-items: center; color: #fff; font-family: var(--serif); font-style: italic; font-weight: 600; background: rgba(42,31,61,.18); }
+.card.hint { animation: hint .9s ease 2; }
+@keyframes hint { 50% { transform: translateY(-8px); box-shadow: 0 0 0 4px #f6c445; } }
+#win { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pc7 { position: absolute; right: 12px; bottom: 12px; max-width: 260px; display: flex; gap: 8px; align-items: flex-end; opacity: 0; transform: translateY(10px); transition: .25s; pointer-events: none; z-index: 2000; }
+.pc7.on { opacity: 1; transform: none; }
+.pc7 i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f6c445; border: 2px solid var(--plum); display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: .62rem; font-weight: 700; }
+.pc7 p { margin: 0; background: #fff7ea; border: 2px solid var(--plum); border-radius: 14px 14px 4px 14px; padding: 7px 11px; font-family: var(--hand); font-size: 1rem; box-shadow: 0 3px 0 var(--plum); }
+.intro { max-width: 1000px; margin: 0 auto 14px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.intro h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0; }
+.intro p { margin: 0; max-width: 34em; font-size: .9rem; }
+</style>
+</head>
+<body class="cab">
+<div class="fp-wrap fp-game">
+  <header class="fp-top">
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <span class="fp-label">Z to undo</span>
+  </header>
+  <div class="intro">
+    <h1 class="cab-title" style="--shadow: rgba(47,165,148,.5)">Solitaire</h1>
+    <p><span class="fp-hand">computer 6, by the window.</span> Build each suit from ace to king. Drag cards or tap them and they’ll go where they fit.</p>
+  </div>
+  <div class="monitor">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <button class="btn btn--sm" id="deal">New deal</button>
+      <button class="btn btn--sm" id="mode">Draw 1</button>
+      <button class="btn btn--sm" id="undo">Undo</button>
+      <button class="btn btn--sm" id="hint">Ask PC 7</button>
+      <button class="btn btn--sm btn--teal" id="auto" hidden>Finish it</button>
+      <span class="grow"></span>
+      <span class="meter" id="stat">0 moves · 0:00</span>
+      <span class="cafe" title="It never actually runs out" id="cafe">60:00 left</span>
+    </div>
+    <div id="felt"><canvas id="win"></canvas><div class="pc7" id="pc7"><p id="pc7t"></p><i>PC 7</i></div></div>
+  </div>
+  <div class="keys">
+    <span>Drag a card, or tap it to send it where it fits</span>
+    <span>Tap the deck to draw</span>
+    <span><b>Z</b> undo · <b>N</b> new deal</span>
+    <span><b>H</b> asks the kid at the next computer</span>
+  </div>
+</div>
+<script src="../assets/arcade.js"></script>
+<script src="solitaire.js"></script>
+</body>
+</html>

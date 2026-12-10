@@ -80,7 +80,7 @@
     setTimeout(() => FP.slip({
       title: mode === '2' ? (you ? 'Left side wins.' : 'Right side wins.') : you ? 'You beat Coach.' : 'Coach wins.',
       note: line,
-      lines: [`${a}-${b}`, 'Longest rally: ' + longest, mode === '1' ? `Your record against Coach: ${wins.w}–${wins.l}` : 'Rematch is free'],
+      lines: [`${a}-${b}`, 'Longest rally: ' + longest, mode === '1' ? `Your record against Coach: ${wins.w}-${wins.l}` : 'Rematch is free'],
       shareText: mode === '1' ? `Paddle: ${you ? 'beat' : 'lost to'} Coach ${a}-${b}. Longest rally ${longest}.\nFree Period · ${FP.URL}` : null,
     }), 900);
     setTimeout(() => { document.getElementById('menu').hidden = false; }, 1200);

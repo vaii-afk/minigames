@@ -1,22 +1,24 @@
 /* Free Period by antibrand.
-   The whole arcade lives on the back pages of a school notebook: graph paper, a red margin,
-   ballpoint blue for things you did, pencil grey for things you might do. */
+   One look for the whole arcade: cream paper with a faint grid, plum ink, coral for the thing to press,
+   pink handwriting for asides. The cabinet games add cabinet.css on top. */
 :root {
-  --paper: #f5f2e9;
-  --paper-2: #ece7da;
-  --grid: rgba(70, 110, 170, 0.13);
-  --grid-strong: rgba(70, 110, 170, 0.24);
-  --margin: #e0675e;
-  --ink: #23308a;          /* ballpoint */
-  --ink-soft: rgba(35, 48, 138, 0.12);
-  --pencil: #5d5b63;
-  --text: #1c1b20;
-  --muted: #6a6872;
-  --line: rgba(28, 27, 32, 0.16);
+  --paper: #fbf6ec;
+  --paper-2: #f1e8d8;
+  --grid: rgba(42, 31, 61, 0.05);
+  --grid-strong: rgba(42, 31, 61, 0.12);
+  --margin: #ff7a59;
+  --ink: #2a1f3d;          /* plum: the colour of things you did */
+  --ink-soft: rgba(42, 31, 61, 0.10);
+  --pencil: #5a4f6b;
+  --text: #2a1f3d;
+  --muted: #6a5f7a;
+  --line: rgba(42, 31, 61, 0.16);
   --hi: #ffe36b;           /* highlighter */
-  --ok: #2d8a5a;
+  --ok: #2f9e6a;
   --bad: #cf3b32;
   --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Figtree', system-ui, -apple-system, sans-serif;
+  --coral: #ff7a59; --teal: #2fb5a6; --gold: #f6c445; --pink: #c2456b;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
   --hand: 'Kalam', 'Comic Neue', cursive;
   --r: 6px;
@@ -25,7 +27,7 @@
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; color: var(--text); font-family: var(--mono); font-size: 15px; line-height: 1.55;
+  margin: 0; color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.55;
   background-color: var(--paper);
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
@@ -35,47 +37,42 @@ body {
   min-height: 100vh;
   -webkit-tap-highlight-color: transparent;
 }
-/* the red margin line down the left of every page */
-body::before {
-  content: ''; position: fixed; top: 0; bottom: 0; left: 56px; width: 2px;
-  background: var(--margin); opacity: 0.55; pointer-events: none; z-index: 0;
-}
-@media (max-width: 640px) { body::before { left: 18px; } }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--hi); }
 
-.fp-wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px 0 88px; }
-@media (max-width: 640px) { .fp-wrap { padding: 0 16px 0 34px; } }
+.fp-wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .fp-wrap { padding: 0 16px; } }
 
-.fp-hand { font-family: var(--hand); color: var(--ink); font-size: 1.15rem; line-height: 1.2; margin: 0; transform: rotate(-1.5deg); display: inline-block; }
-.fp-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.fp-hand { font-family: var(--hand); color: var(--pink); font-size: 1.15rem; line-height: 1.2; margin: 0; transform: rotate(-1.5deg); display: inline-block; }
+.fp-label { font-family: var(--mono); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* top bar */
 .fp-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
 .fp-top a { text-decoration: none; }
-.fp-crumb { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.fp-crumb { font-family: var(--mono); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .fp-crumb b { color: var(--text); font-weight: 600; }
 .fp-crumb a:hover { color: var(--ink); }
 
-/* buttons */
+/* buttons: chunky, with a printed shadow that the press squashes */
 .fp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px;
-  border: 1.5px solid var(--text); border-radius: 999px; background: var(--paper); cursor: pointer;
-  font-family: var(--mono); font-size: 0.86rem; font-weight: 500; text-decoration: none; color: var(--text);
-  transition: transform .12s ease, background .12s ease;
+  border: 2px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer;
+  font-family: var(--sans); font-size: 0.92rem; font-weight: 700; text-decoration: none; color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
-.fp-btn:hover { background: #fff; }
-.fp-btn:active { transform: translateY(1px); }
-.fp-btn--ink { background: var(--ink); border-color: var(--ink); color: #fff; }
-.fp-btn--ink:hover { background: #1a2470; }
-.fp-btn--sm { min-height: 34px; padding: 0 12px; font-size: 0.78rem; }
+.fp-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+.fp-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.fp-btn--ink { background: var(--coral); color: #fff; }
+.fp-btn--ink:hover { background: #ff6a45; }
+.fp-btn--sm { min-height: 36px; padding: 0 14px; font-size: 0.84rem; box-shadow: 0 2px 0 var(--ink); }
+.fp-btn--sm:hover { box-shadow: 0 3px 0 var(--ink); }
 .fp-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
 /* toast */
 .fp-toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 60;
-  background: var(--text); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: 0.85rem;
+  background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; max-width: calc(100vw - 32px); text-align: center;
   transition: all .25s ease; pointer-events: none;
 }
 .fp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
@@ -84,9 +81,9 @@ button { font: inherit; color: inherit; }
 .fp-slip { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(28, 27, 32, 0.35); opacity: 0; transition: opacity .2s ease; }
 .fp-slip.is-on { opacity: 1; }
 .fp-slip__card {
-  position: relative; width: min(420px, 100%); background: #fffdf6; padding: 30px 28px 26px; border-radius: 4px;
-  box-shadow: 0 30px 60px -30px rgba(0,0,0,.5);
-  background-image: repeating-linear-gradient(#fffdf6 0 27px, rgba(70,110,170,.18) 27px 28px);
+  position: relative; width: min(420px, 100%); background: #fffdf8; padding: 30px 28px 26px; border-radius: 20px; border: 2px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink), 0 30px 60px -30px rgba(0,0,0,.5);
+  background-image: repeating-linear-gradient(#fffdf8 0 27px, rgba(42,31,61,.08) 27px 28px);
   transform: rotate(-0.6deg);
 }
 .fp-slip__card h2 { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; line-height: 1.05; margin: 10px 0 14px; }
@@ -99,14 +96,31 @@ button { font: inherit; color: inherit; }
 .fp-game__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin: 18px 0 22px; }
 .fp-game__head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 6px 0 0; letter-spacing: -0.01em; }
 .fp-game__meta { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: var(--muted); }
-.fp-clock { font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
+.fp-clock { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: var(--text); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
 .fp-tabs { display: inline-flex; gap: 6px; flex-wrap: wrap; }
 .fp-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.fp-howto { margin-top: 36px; max-width: 36em; color: var(--muted); font-size: 0.86rem; }
-.fp-howto summary { cursor: pointer; color: var(--text); }
+.fp-howto { margin-top: 36px; max-width: 38em; color: var(--muted); font-size: 0.95rem; }
+.fp-howto summary { cursor: pointer; color: var(--text); font-weight: 600; }
 .fp-howto ul { padding-left: 18px; }
 
 /* focus */
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* the strip at the foot of every game: what to play next and the guide for this one */
+.more { position: relative; z-index: 1; background: #fbf6ec; border-top: 2px solid var(--ink); color: var(--ink); font-family: var(--sans); }
+.more__in { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+.more__k { margin: 0 0 16px; font-family: var(--mono); font-weight: 700; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.more__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.mg { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; background: #fffdf8; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 var(--ink); text-decoration: none; color: var(--ink); transition: transform .12s, box-shadow .12s; }
+.mg:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
+.mg b { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+.mg span { font-size: .92rem; color: var(--muted); line-height: 1.4; }
+.mg--read { background: #fff1b8; }
+.mg--read b { font-size: 1.15rem; }
+.mg__k { font-family: var(--mono); font-weight: 700; font-size: .7rem !important; letter-spacing: .1em; text-transform: uppercase; }
+.more__all { margin: 20px 0 0; font-size: .95rem; color: var(--muted); }
+.more__all a { color: var(--ink); font-weight: 600; }
+@media (max-width: 600px) { .more__in { padding: 32px 16px 44px; } }
+html { background: #fbf6ec; }

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f2c99a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <link rel="stylesheet" href="../assets/cabinet.css">
 <style>
@@ -19,11 +19,25 @@ canvas#t { aspect-ratio: 16 / 9; background: #e9b77f; }
 .comm p { margin: 0; font-family: var(--hand); font-size: 1.15rem; background: #fff7ea; border: 2px solid var(--plum); border-radius: 16px 16px 16px 4px; padding: 6px 14px; box-shadow: 0 3px 0 var(--plum); }
 .modes { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/paddle/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="Paddle: table tennis against Coach, free and ad-free">
+<meta property="og:description" content="Table tennis in the school gym against a Coach who never admits a point was fair. One player or two on one keyboard. No ads, no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antibrand.in/freeperiod/paddle/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/paddle.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Paddle","url":"https://antibrand.in/freeperiod/paddle/","description":"Table tennis in the school gym against a Coach who never admits a point was fair. One player or two on one keyboard. No ads, no login.","genre":"Sports","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"image":"https://antibrand.in/freeperiod/assets/og/paddle.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"Paddle","item":"https://antibrand.in/freeperiod/paddle/"}]}</script>
+<!-- /seo -->
 </head>
 <body class="cab">
 <div class="fp-wrap fp-game">
   <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
     <span class="fp-label">M for sound · P to pause</span>
   </header>
   <div class="cab-stage">
@@ -40,7 +54,7 @@ canvas#t { aspect-ratio: 16 / 9; background: #e9b77f; }
       </div>
     </div>
   </div>
-  <div class="comm" aria-live="polite"><i>C</i><p id="comm">Coach is warming up. Coach does not need to warm up.</p></div>
+  <div class="comm" aria-live="polite"><i>C</i><p id="comm">Coach is warming up, purely as a courtesy to you.</p></div>
   <div class="keys">
     <span><b>Mouse</b> or <b>W</b> <b>S</b> to move the left paddle</span>
     <span><b>Space</b> to serve</span>
@@ -48,6 +62,15 @@ canvas#t { aspect-ratio: 16 / 9; background: #e9b77f; }
     <span>Hit with the edge of the paddle for an angle</span>
   </div>
 </div>
+<!-- about -->
+<aside class="more" aria-label="More from Free Period">
+  <div class="more__in">
+    <p class="more__k">After Paddle</p>
+    <div class="more__grid"><a class="mg" href="../stepwell/"><b>Stepwell</b><span>Climb out before the monsoon fills it.</span></a><a class="mg" href="../elbowroom/"><b>Elbow Room</b><span>A bike race across the clouds where everyone fights.</span></a><a class="mg" href="../snake/"><b>Snake</b><span>On the family phone, with the battery dying.</span></a><a class="mg" href="../solitaire/"><b>Solitaire</b><span>Klondike with undo and unsolicited advice.</span></a></div>
+    <p class="more__all"><a href="../">All nine games</a> · <a href="../guides/">Guides and notes</a></p>
+  </div>
+</aside>
+<!-- /about -->
 <script src="../assets/arcade.js"></script>
 <script src="paddle.js"></script>
 </body>

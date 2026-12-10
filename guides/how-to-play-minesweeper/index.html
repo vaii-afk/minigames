@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to play Minesweeper and the five patterns that solve most boards · Free Period</title>
+<meta name="description" content="Minesweeper rules in one minute, then the 1-1, 1-2, 1-2-1 and 1-2-2-1 patterns that open most of a board without guessing.">
+<meta name="theme-color" content="#fbf6ec">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/arcade.css">
+<link rel="stylesheet" href="../../assets/lobby.css">
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/guides/how-to-play-minesweeper/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="How to play Minesweeper and the five patterns that solve most boards">
+<meta property="og:description" content="Minesweeper rules in one minute, then the 1-1, 1-2, 1-2-1 and 1-2-2-1 patterns that open most of a board without guessing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://antibrand.in/freeperiod/guides/how-to-play-minesweeper/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/guide-how-to-play-minesweeper.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to play Minesweeper and the five patterns that solve most boards","description":"Minesweeper rules in one minute, then the 1-1, 1-2, 1-2-1 and 1-2-2-1 patterns that open most of a board without guessing.","url":"https://antibrand.in/freeperiod/guides/how-to-play-minesweeper/","image":"https://antibrand.in/freeperiod/assets/og/guide-how-to-play-minesweeper.png","wordCount":622,"inLanguage":"en","author":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"datePublished":"2026-12-10","dateModified":"2026-12-10","isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"about":{"@type":"VideoGame","name":"Minesweeper","url":"https://antibrand.in/freeperiod/minesweeper/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"Guides","item":"https://antibrand.in/freeperiod/guides/"},{"@type":"ListItem","position":4,"name":"Minesweeper: the five patterns","item":"https://antibrand.in/freeperiod/guides/how-to-play-minesweeper/"}]}</script>
+<!-- /seo -->
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <nav aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../../">Free Period</a> / <a href="../">Guides</a></nav>
+  </header>
+  <article class="art">
+    <header class="art__head">
+      <p class="eyebrow">Guide · 5 min read</p>
+      <h1>How to play Minesweeper and the five patterns that solve most boards</h1>
+      <p class="art__dek">Most people who say they can&#x27;t play Minesweeper are clicking at random and calling it luck. The board is almost always telling you where to go.</p>
+    </header>
+    <div class="art__grid">
+      <aside class="art__rail" aria-label="In this guide"><p class="eyebrow">In this guide</p><ol><li><a href="#rules">The rules</a></li><li><a href="#read">Read the edges, not the middle</a></li><li><a href="#patterns">The patterns</a></li><li><a href="#guess">When you have to guess</a></li><li><a href="#sizes">Board sizes</a></li></ol>
+        <a class="btn btn--go art__play" href="../../minesweeper/">Play Minesweeper →</a>
+      </aside>
+      <div class="prose">
+<h2 id="rules">The rules</h2>
+<p>Every square is either a mine or not. Open a square and you'll see a number: how many of the eight squares around it hide a mine. A blank square has none nearby, so the game opens its neighbors for you, which is why the first click sometimes clears half the board. You win when every safe square is open. Flags are only notes to yourself. The game doesn't care if you use them.</p>
+<p>On Free Period, left-click opens and right-click plants a flag. On a phone, a long press flags. Click a number that already has all its mines flagged and the game opens the rest of its neighbors in one go. That move is called chording and it's most of the speed in good Minesweeper.</p>
+
+<h2 id="read">Read the edges, not the middle</h2>
+<p>Everything you can deduce sits along the border between open and closed squares. A number in the middle of an open area tells you nothing new. So look along the edge, find the numbers that touch the fewest closed squares and start there. A 1 touching exactly one closed square is a mine. Flag it, then see what that flag settles for the numbers next to it.</p>
+
+<h2 id="patterns">The patterns</h2>
+<p>These come up on almost every board. Once you can spot them, you stop thinking and start clearing.</p>
+
+<h3>1-1 from a wall</h3>
+<p>Two 1s side by side along a straight edge, with the first one against a wall or an opened corner. The first 1 can only see two closed squares and the second 1 can see those same two plus a third. The mine has to be in the shared pair, so the third square is safe.</p>
+<figure class="board"><svg viewBox="0 0 102 68" width="143" role="img" aria-label="Diagram: closed closed safe  / 11"><rect x="1" y="1" width="32" height="32" rx="4" fill="#efe4d0" stroke="#2a1f3d" stroke-width="1.5"/><rect x="35" y="1" width="32" height="32" rx="4" fill="#efe4d0" stroke="#2a1f3d" stroke-width="1.5"/><rect x="69" y="1" width="32" height="32" rx="4" fill="#c9efd9" stroke="#2a1f3d" stroke-width="1.5"/><text x="85.0" y="23.0" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="11" fill="#2f9e6a">safe</text><rect x="1" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="17.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text><rect x="35" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="51.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text></svg></figure>
+<p>Walk the same logic along the row and a 1-1 keeps handing you safe squares.</p>
+
+<h3>1-2</h3>
+<p>A 1 next to a 2 along an edge. The 2 needs two mines among its three closed squares and the 1 says only one of them sits in the pair they share. So the square that only the 2 can see is a mine.</p>
+<figure class="board"><svg viewBox="0 0 102 68" width="143" role="img" aria-label="Diagram: closed closed mine  / 12"><rect x="1" y="1" width="32" height="32" rx="4" fill="#efe4d0" stroke="#2a1f3d" stroke-width="1.5"/><rect x="35" y="1" width="32" height="32" rx="4" fill="#efe4d0" stroke="#2a1f3d" stroke-width="1.5"/><rect x="69" y="1" width="32" height="32" rx="4" fill="#ffd2c7" stroke="#2a1f3d" stroke-width="1.5"/><path d="M81 25V9l10 4-10 4" fill="#cf3b32" stroke="#2a1f3d" stroke-width="1.4" stroke-linejoin="round"/><rect x="1" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="17.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text><rect x="35" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="51.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f9e6a">2</text></svg></figure>
+
+<h3>1-2-1</h3>
+<p>The classic. Three numbers in a row along a flat edge: 1, 2, 1. The mines are above the two 1s and the square above the 2 is safe. You'll see this one a dozen times a game.</p>
+<figure class="board"><svg viewBox="0 0 102 68" width="143" role="img" aria-label="Diagram: mine safe mine  / 121"><rect x="1" y="1" width="32" height="32" rx="4" fill="#ffd2c7" stroke="#2a1f3d" stroke-width="1.5"/><path d="M13 25V9l10 4-10 4" fill="#cf3b32" stroke="#2a1f3d" stroke-width="1.4" stroke-linejoin="round"/><rect x="35" y="1" width="32" height="32" rx="4" fill="#c9efd9" stroke="#2a1f3d" stroke-width="1.5"/><text x="51.0" y="23.0" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="11" fill="#2f9e6a">safe</text><rect x="69" y="1" width="32" height="32" rx="4" fill="#ffd2c7" stroke="#2a1f3d" stroke-width="1.5"/><path d="M81 25V9l10 4-10 4" fill="#cf3b32" stroke="#2a1f3d" stroke-width="1.4" stroke-linejoin="round"/><rect x="1" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="17.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text><rect x="35" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="51.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f9e6a">2</text><rect x="69" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="85.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text></svg></figure>
+
+<h3>1-2-2-1</h3>
+<p>Its longer cousin. The mines sit above the two 2s and the squares above both 1s are safe.</p>
+<figure class="board"><svg viewBox="0 0 136 68" width="190" role="img" aria-label="Diagram: safe mine mine safe  / 1221"><rect x="1" y="1" width="32" height="32" rx="4" fill="#c9efd9" stroke="#2a1f3d" stroke-width="1.5"/><text x="17.0" y="23.0" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="11" fill="#2f9e6a">safe</text><rect x="35" y="1" width="32" height="32" rx="4" fill="#ffd2c7" stroke="#2a1f3d" stroke-width="1.5"/><path d="M47 25V9l10 4-10 4" fill="#cf3b32" stroke="#2a1f3d" stroke-width="1.4" stroke-linejoin="round"/><rect x="69" y="1" width="32" height="32" rx="4" fill="#ffd2c7" stroke="#2a1f3d" stroke-width="1.5"/><path d="M81 25V9l10 4-10 4" fill="#cf3b32" stroke="#2a1f3d" stroke-width="1.4" stroke-linejoin="round"/><rect x="103" y="1" width="32" height="32" rx="4" fill="#c9efd9" stroke="#2a1f3d" stroke-width="1.5"/><text x="119.0" y="23.0" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="11" fill="#2f9e6a">safe</text><rect x="1" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="17.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text><rect x="35" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="51.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f9e6a">2</text><rect x="69" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="85.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f9e6a">2</text><rect x="103" y="35" width="32" height="32" rx="4" fill="#fffdf8" stroke="#2a1f3d" stroke-width="1.5"/><text x="119.0" y="57.0" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#2f49c4">1</text></svg></figure>
+
+<h3>The satisfied number</h3>
+<p>Not a shape so much as a habit. Any number that already touches as many flags as its value is done, so every other closed square around it is safe. Chord it. Players who get fast at Minesweeper are mostly players who never leave a satisfied number unopened.</p>
+
+<h2 id="guess">When you have to guess</h2>
+<p>Sometimes two squares share one mine and nothing else on the board can tell them apart. That's a true 50/50 and no amount of staring fixes it. Two rules help. Clear everything else first, because the rest of the board sometimes settles it. And if you must guess, guess early, so a bad coin flip costs you ten seconds instead of four minutes.</p>
+<p>Free Period's daily field always opens the first square for you, so nobody loses on turn one.</p>
+
+<h2 id="sizes">Board sizes</h2>
+<p>The classic sizes are Beginner (9 by 9 with 10 mines), Intermediate (16 by 16 with 40) and Expert (30 by 16 with 99). The daily field sits in between at 12 by 12 with 24 mines, small enough for a coffee and big enough that the 1-2-1 shows up. On a phone the Expert board turns on its side so the squares stay big enough to tap.</p>
+      </div>
+    </div>
+    <section class="art__end">
+      <a class="card art__cta" href="../../minesweeper/"><div class="body"><p class="hand">it’s free and it opens in a second</p><h3>Play Minesweeper</h3><div class="foot"><span class="play">Play</span><span class="meta">No ads · No login</span></div></div></a>
+      <a class="card art__next" href="../sudoku-tips/"><div class="body"><p class="eyebrow">Next guide</p><h3>How to solve sudoku without guessing</h3><div class="foot"><span class="play">Read</span><span class="meta">5 min</span></div></div></a>
+    </section>
+  </article>
+  <footer class="footer">
+    <p>Made by <a class="ab-crumb" href="/">antibrand</a>. No ads and no trackers.</p>
+    <p><a href="../../">Back to the games</a></p>
+  </footer>
+</div>
+</body>
+</html>

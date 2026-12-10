@@ -147,8 +147,8 @@
   const CHEERS = [
     [60, 'The class is pretending they weren’t watching.'],
     [35, 'Someone in the back row said ooh.'],
-    [18, 'Respectable. Your English teacher nodded once.'],
-    [0, 'Points are points.'],
+    [18, 'Your English teacher nodded once, which is a lot for her.'],
+    [0, 'It counts. Nobody reads the small words.'],
   ];
   function refill() { while (S.rack.length < 7 && S.bag.length) S.rack.push(S.bag.shift()); }
   function play() {
@@ -160,7 +160,7 @@
     S.total += ev.score; S.log.push({ words: ev.words.map(w => w.w), score: ev.score });
     placed = []; sel = null; cursor = null; refill(); S.turn++;
     persist(); render();
-    FP.toast(ev.bonus ? 'All seven. The teacher has asked you to stay after class, in a good way.' : CHEERS.find(c => ev.score >= c[0])[1]);
+    FP.toast(ev.bonus ? 'All seven tiles. The teacher has asked you to stay after class, in a good way.' : CHEERS.find(c => ev.score >= c[0])[1]);
     if (S.turn > TURNS || !S.rack.length) finish();
   }
   function recall() { placed = []; sel = null; render(); }
@@ -177,10 +177,10 @@
   }
   function verdict(t) {
     if (t >= 260) return 'This is going on the notice board.';
-    if (t >= 190) return 'The English teacher wants you on the quiz team.';
+    if (t >= 190) return 'The quiz team has started saving you a seat.';
     if (t >= 130) return 'Solid. Nobody will check your working.';
-    if (t >= 80) return 'Your English teacher would like a word. A longer one.';
-    return 'Spelling bee is on Thursday. Just so you know.';
+    if (t >= 80) return 'The dictionary on the teacher’s desk has a bookmark in it now.';
+    return 'Someone wrote your name on the spelling bee list without asking.';
   }
   function finish() {
     S.turn = TURNS + 1; persist(); render();

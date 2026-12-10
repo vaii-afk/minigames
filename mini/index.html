@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Mini, a free daily crossword · Free Period by antibrand</title>
-<meta name="description" content="A five-by-five crossword every day, with clues written by people who grew up here. Free, no ads, no login.">
-<meta name="theme-color" content="#f5f2e9">
+<meta name="description" content="A five-by-five crossword every day, small enough to finish while the kettle boils. Free, with no ads and no login.">
+<meta name="theme-color" content="#fbf6ec">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <style>
 .mx { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 40px; align-items: start; }
@@ -23,14 +23,14 @@
   background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 2px, transparent 2px 7px); }
 .sq small { position: absolute; top: 3px; left: 5px; font-size: clamp(.6rem, 2.4vw, .8rem); color: var(--muted); font-family: var(--mono); }
 .sq b { font-family: var(--hand); font-weight: 700; color: var(--ink); font-size: clamp(1.8rem, 9vw, 2.7rem); line-height: 1; margin-top: 8%; }
-.sq.word { background: #dfe7f7; }
+.sq.word { background: #ffe2d6; }
 .sq.cur { background: var(--hi); }
 .sq.wrong b { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 3px; }
 #board.win .sq:not(.blk) { animation: pop .6s ease both; }
 #board.win .sq:nth-child(even) { animation-delay: .08s; }
 @keyframes pop { 50% { background: var(--hi); transform: scale(.94); } }
 
-#bar { display: flex; align-items: stretch; gap: 0; max-width: 420px; margin-top: 12px; background: #dfe7f7; border-radius: 8px; cursor: pointer; min-height: 56px; }
+#bar { display: flex; align-items: stretch; gap: 0; max-width: 420px; margin-top: 12px; background: #ffe2d6; border-radius: 8px; cursor: pointer; min-height: 56px; }
 #bar button { border: 0; background: none; padding: 0 14px; font-size: 1.2rem; cursor: pointer; }
 #bar div { flex: 1; display: flex; gap: 10px; align-items: center; padding: 8px 2px; font-size: .95rem; line-height: 1.3; }
 #barnum { font-weight: 700; color: var(--ink); white-space: nowrap; }
@@ -40,7 +40,7 @@
 .clues ol { list-style: none; margin: 0; padding: 0; }
 .clues li { display: flex; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; line-height: 1.4; font-size: .92rem; }
 .clues li b { min-width: 1.2em; }
-.clues li.on { background: #dfe7f7; }
+.clues li.on { background: #ffe2d6; }
 .clues li.filled span { color: var(--muted); }
 .mx .fp-tools { margin-top: 18px; }
 .drop { position: relative; }
@@ -53,16 +53,30 @@
 .arch .is-done { background: var(--paper-2); }
 @media (max-width: 860px) { .clues { display: none; } }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/mini/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="The Mini, a free daily crossword">
+<meta property="og:description" content="A five-by-five crossword every day, small enough to finish while the kettle boils. Free, with no ads and no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antibrand.in/freeperiod/mini/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/mini.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"The Mini","url":"https://antibrand.in/freeperiod/mini/","description":"A five-by-five crossword every day, small enough to finish while the kettle boils. Free, with no ads and no login.","genre":"Crossword","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"image":"https://antibrand.in/freeperiod/assets/og/mini.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"The Mini","item":"https://antibrand.in/freeperiod/mini/"}]}</script>
+<!-- /seo -->
 </head>
 <body>
 <div class="fp-wrap fp-game">
   <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
     <div class="fp-game__meta"><span id="clock" class="fp-clock">0:00</span></div>
   </header>
   <div class="fp-game__head">
     <div>
-      <p class="fp-hand" id="sub">Five by five.</p>
+      <p class="fp-hand" id="sub">five by five, in pen if you’re feeling brave</p>
       <h1 id="title">The Mini</h1>
     </div>
   </div>
@@ -103,6 +117,15 @@
   </div>
 </div>
 <input id="ghost" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Type answer">
+<!-- about -->
+<aside class="more" aria-label="More from Free Period">
+  <div class="more__in">
+    <p class="more__k">After The Mini</p>
+    <div class="more__grid"><a class="mg mg--read" href="../guides/how-to-solve-crosswords/"><span class="mg__k">Guide · 4 min</span><b>How to get faster at mini crosswords</b></a><a class="mg" href="../sudoku/"><b>Sudoku</b><span>One medium board a day, with pencil marks.</span></a><a class="mg" href="../minesweeper/"><b>Minesweeper</b><span>A fresh field daily. The first square is on us.</span></a><a class="mg" href="../seventiles/"><b>Seven Tiles</b><span>Seven letters, eight turns, same tiles for everyone.</span></a><a class="mg" href="../stepwell/"><b>Stepwell</b><span>Climb out before the monsoon fills it.</span></a></div>
+    <p class="more__all"><a href="../">All nine games</a> · <a href="../guides/">Guides and notes</a></p>
+  </div>
+</aside>
+<!-- /about -->
 <script src="../assets/arcade.js"></script>
 <script src="puzzles.js"></script>
 <script src="mini.js"></script>

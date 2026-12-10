@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f3e1c7">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <link rel="stylesheet" href="../assets/cabinet.css">
 <style>
@@ -43,11 +43,25 @@ body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #fff7ea 0%, #f3e1c7 50%, #d
 .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; font-family: var(--mono); font-size: .68rem; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid rgba(42,31,61,.3); }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/seventiles/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="Seven Tiles: a daily word game, free and ad-free">
+<meta property="og:description" content="Eight turns, seven letters at a time and the same tiles for everyone today. Build words, chase the bonus squares, share your score. No ads, no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antibrand.in/freeperiod/seventiles/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/seventiles.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Seven Tiles","url":"https://antibrand.in/freeperiod/seventiles/","description":"Eight turns, seven letters at a time and the same tiles for everyone today. Build words, chase the bonus squares, share your score. No ads, no login.","genre":"Word game","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"image":"https://antibrand.in/freeperiod/assets/og/seventiles.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"Seven Tiles","item":"https://antibrand.in/freeperiod/seventiles/"}]}</script>
+<!-- /seo -->
 </head>
 <body class="cab">
 <div class="fp-wrap fp-game">
   <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
     <span class="fp-label" id="dayLabel"></span>
   </header>
   <div class="st">
@@ -78,6 +92,15 @@ body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #fff7ea 0%, #f3e1c7 50%, #d
     <span><b>Enter</b> plays · <b>Esc</b> takes back</span>
   </div>
 </div>
+<!-- about -->
+<aside class="more" aria-label="More from Free Period">
+  <div class="more__in">
+    <p class="more__k">After Seven Tiles</p>
+    <div class="more__grid"><a class="mg mg--read" href="../guides/seven-tiles-scoring-tips/"><span class="mg__k">Guide · 4 min</span><b>Seven Tiles: how to score more in eight turns</b></a><a class="mg" href="../mini/"><b>The Mini</b><span>A five-by-five crossword, new every day.</span></a><a class="mg" href="../sudoku/"><b>Sudoku</b><span>One medium board a day, with pencil marks.</span></a><a class="mg" href="../minesweeper/"><b>Minesweeper</b><span>A fresh field daily. The first square is on us.</span></a><a class="mg" href="../stepwell/"><b>Stepwell</b><span>Climb out before the monsoon fills it.</span></a></div>
+    <p class="more__all"><a href="../">All nine games</a> · <a href="../guides/">Guides and notes</a></p>
+  </div>
+</aside>
+<!-- /about -->
 <script src="../assets/arcade.js"></script>
 <script src="words.js"></script>
 <script src="seventiles.js"></script>

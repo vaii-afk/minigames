@@ -172,7 +172,7 @@
 
   function paintHead() {
     $('#title').textContent = mode === 'daily' ? 'Minesweeper #' + FP.dayNumber() : 'Minesweeper';
-    $('#sub').textContent = mode === 'daily' ? 'Today’s field. We opened the first square for you.' : 'First tap is always safe.';
+    $('#sub').textContent = mode === 'daily' ? 'we opened the first square so you can’t lose on it' : 'your first tap is always safe';
     $('#new').textContent = mode === 'daily' ? 'Restart' : 'New board';
     document.querySelectorAll('.fp-tabs a').forEach(a => a.setAttribute('aria-pressed', a.dataset.mode === mode));
   }

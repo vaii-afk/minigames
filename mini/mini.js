@@ -4,7 +4,9 @@
   const N = 5;
   const day = FP.dayNumber();
   const params = new URLSearchParams(location.search);
-  const archive = params.has('p') ? Math.max(1, Math.min(MINIS.length, +params.get('p'))) : null;
+  // the back of the notebook only holds puzzles that have already been someone's daily
+  const past = Math.max(1, Math.min(MINIS.length, day - 1));
+  const archive = params.has('p') ? Math.max(1, Math.min(past, +params.get('p') || 1)) : null;
   const pIndex = archive ? archive - 1 : ((day - 1) % MINIS.length + MINIS.length) % MINIS.length;
   const P = MINIS[pIndex];
   const daily = !archive;
@@ -194,9 +196,9 @@
   }
 
   $('#title').textContent = daily ? 'The Mini #' + day : 'Mini no. ' + (pIndex + 1);
-  $('#sub').textContent = daily ? 'Five by five. Most people take under three minutes.' : 'From the back of the notebook.';
+  $('#sub').textContent = daily ? 'five by five, in pen if you’re feeling brave' : 'an old one from the back of the notebook';
   const arch = $('#archive');
-  for (let i = 1; i <= MINIS.length; i++) {
+  for (let i = 1; i <= past; i++) {
     const a = document.createElement('a'); a.className = 'fp-btn fp-btn--sm'; a.href = '?p=' + i; a.textContent = i;
     if (FP.load('mini:p' + i, {}).done) a.classList.add('is-done');
     if (archive === i) a.setAttribute('aria-pressed', 'true');

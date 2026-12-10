@@ -62,9 +62,9 @@
     if (serves >= (deuce ? 1 : 2)) { server = server === 'L' ? 'R' : 'L'; serves = 0; }
     if ((a >= 11 || b >= 11) && Math.abs(a - b) >= 2) return endMatch(a > b ? 'L' : 'R');
     if (hits >= 12) say(`A rally of ${hits}. The badminton kids have stopped to watch.`);
-    else if (deuce && a === b) say('Deuce. Nobody is going home.');
+    else if (deuce && a === b) say('Deuce. Somebody’s parent is waiting in the car.');
     else if (mode === '1') say(to === 'L'
-      ? pick(['Coach says that was out.', 'Coach would like to check the net.', 'Coach is retying a shoe that was already tied.', 'The sun was in Coach’s eyes. We are indoors.', 'Coach has asked if you’ve been practicing at home.'])
+      ? pick(['Coach says that was out.', 'Coach would like to check the net.', 'Coach is retying a shoe that was already tied.', 'Coach blames the sun, in a gym with no windows.', 'Coach has asked if you’ve been practicing at home.'])
       : pick(['Coach didn’t even look.', 'Coach is stretching between points now.', 'Coach has started humming.', 'Coach says, and this is a quote, easy.', 'Coach is checking a phone mid-match.']));
     else say(to === 'L' ? pick(['Left side scores.', 'Point to the left. Right side calls it luck.']) : pick(['Right side scores.', 'Point to the right. Left side wants a replay.']));
     readyServe();
@@ -109,7 +109,7 @@
       const ry = R.y; R.y += Math.max(-sp * dt, Math.min(sp * dt, target - R.y)); R.vy = (R.y - ry) / dt;
     }
     L.y = Math.max(T.y - 6, Math.min(T.y + T.h + 6, L.y)); R.y = Math.max(T.y - 6, Math.min(T.y + T.h + 6, R.y));
-    if (dark > 0) { dark -= dt; if (dark <= 0) say('The lights are back. Coach claims to have seen everything.'); }
+    if (dark > 0) { dark -= dt; if (dark <= 0) say('The lights are back and Coach claims to have seen every shot.'); }
     if (waiting) {
       waiting.t += dt;
       ball.y = (server === 'L' ? L : R).y; ball.x = server === 'L' ? LX + 30 : RX - 30;
@@ -117,7 +117,7 @@
       return;
     }
     rally += dt;
-    if (!cutDone && score[0] + score[1] >= cutAt && rally > 0.8) { cutDone = true; dark = 3.5; say('Power cut. Play on. Coach says this happens in real tournaments.'); }
+    if (!cutDone && score[0] + score[1] >= cutAt && rally > 0.8) { cutDone = true; dark = 3.5; say('The power’s gone and Coach says this happens in real tournaments.'); }
     const steps = 4;
     for (let i = 0; i < steps; i++) {
       const d = dt / steps;
@@ -192,7 +192,7 @@
       ctx.fillText('YOU', LX, 30); ctx.fillText(mode === '1' ? 'COACH' : 'P2', RX, 30);
       if (waiting && !over) {
         ctx.font = '600 15px Kalam, cursive';
-        const msg = server === 'L' ? (matchMedia('(pointer: coarse)').matches ? 'tap to serve' : 'Space to serve') : mode === '2' ? 'Enter to serve' : 'Coach is bouncing the ball. Slowly.';
+        const msg = server === 'L' ? (matchMedia('(pointer: coarse)').matches ? 'tap to serve' : 'Space to serve') : mode === '2' ? 'Enter to serve' : 'Coach is bouncing the ball very, very slowly.';
         const w = ctx.measureText(msg).width + 26; rr(W / 2 - w / 2, H - 42, w, 26, 13); ctx.fillStyle = INK; ctx.fill(); ctx.fillStyle = '#fff4dc'; ctx.fillText(msg, W / 2, H - 24);
       }
       ctx.textAlign = 'left';

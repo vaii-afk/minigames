@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2a1f3d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <style>
 :root { --plum: #2a1f3d; --cream: #fff7ea; --coral: #ff7a59; --gold: #f6c445; }
@@ -75,11 +75,25 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px;
 .turn { display: none; text-align: center; font-family: var(--hand); margin: 10px 0 0; color: #fff; }
 @media (pointer: coarse) and (orientation: portrait) { .turn { display: block; } }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/elbowroom/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="Elbow Room: a bike race where everyone fights dirty">
+<meta property="og:description" content="A free racing brawler on roads above the clouds, through a glowing forest and across the moon. Punch a witch, outrun a troll. No ads, no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antibrand.in/freeperiod/elbowroom/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/elbowroom.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Elbow Room","url":"https://antibrand.in/freeperiod/elbowroom/","description":"A free racing brawler on roads above the clouds, through a glowing forest and across the moon. Punch a witch, outrun a troll. No ads, no login.","genre":"Racing","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"image":"https://antibrand.in/freeperiod/assets/og/elbowroom.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"Elbow Room","item":"https://antibrand.in/freeperiod/elbowroom/"}]}</script>
+<!-- /seo -->
 </head>
 <body>
 <div class="fp-wrap fp-game">
   <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
     <span class="fp-label">M for sound · P to pause</span>
   </header>
   <div class="stage">
@@ -88,7 +102,7 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px;
       <div>
         <p class="fp-hand">the witch on the broom started it</p>
         <h1>Elbow Room</h1>
-        <p>Eight riders race across the clouds, through a forest that glows and over the moon. Everyone throws punches. Finish in the top three to open the next road, spend the prize on repairs and stay away from the Toll Troll when you crash.</p>
+        <p>Eight riders race across the clouds, through a forest that glows and over the moon, and every one of them throws punches. Finish in the top three to open the next road, spend the prize on repairs and stay away from the Toll Troll when you crash.</p>
         <button class="btn btn--go" id="start">Open the garage</button>
       </div>
     </div>
@@ -108,6 +122,15 @@ canvas { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 15px;
     <span>Pink mushrooms on the road are springy</span>
   </div>
 </div>
+<!-- about -->
+<aside class="more" aria-label="More from Free Period">
+  <div class="more__in">
+    <p class="more__k">After Elbow Room</p>
+    <div class="more__grid"><a class="mg" href="../stepwell/"><b>Stepwell</b><span>Climb out before the monsoon fills it.</span></a><a class="mg" href="../snake/"><b>Snake</b><span>On the family phone, with the battery dying.</span></a><a class="mg" href="../paddle/"><b>Paddle</b><span>Table tennis against a Coach who disputes everything.</span></a><a class="mg" href="../solitaire/"><b>Solitaire</b><span>Klondike with undo and unsolicited advice.</span></a></div>
+    <p class="more__all"><a href="../">All nine games</a> · <a href="../guides/">Guides and notes</a></p>
+  </div>
+</aside>
+<!-- /about -->
 <script src="../assets/arcade.js"></script>
 <script src="elbowroom.js"></script>
 </body>

@@ -158,7 +158,7 @@
     if (i === undefined || i < 0) return;
     S.undo.push([i, S.val[i], S.notes[i]]);
     S.val[i] = S.sol[i]; S.hints++; sel = i; render(); check();
-    FP.toast(S.hints === 1 ? 'One hint. We saw nothing.' : S.hints + ' hints. The slip will remember.');
+    FP.toast(S.hints === 1 ? 'One hint. It stays off your permanent record.' : S.hints + ' hints. The slip will remember.');
   }
   function check() {
     if (S.val.every((v, i) => v === S.sol[i])) {
@@ -209,7 +209,7 @@
 
   function paintHead() {
     $('#title').textContent = mode === 'daily' ? 'Sudoku #' + FP.dayNumber() : 'Sudoku, ' + level;
-    $('#sub').textContent = mode === 'daily' ? 'Today’s board. Same one for everyone.' : 'Practice. Nobody’s counting.';
+    $('#sub').textContent = mode === 'daily' ? 'the same board everyone else is stuck on' : 'a practice board, nobody’s counting';
     document.querySelectorAll('.fp-tabs a').forEach(a => {
       const m = a.dataset.mode, l = a.dataset.level;
       a.setAttribute('aria-pressed', m === mode && (m === 'daily' || l === level));

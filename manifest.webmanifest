@@ -1,0 +1,27 @@
+{
+  "name": "Free Period by antibrand",
+  "short_name": "Free Period",
+  "start_url": "/freeperiod/",
+  "scope": "/freeperiod/",
+  "display": "standalone",
+  "background_color": "#fbf6ec",
+  "theme_color": "#fbf6ec",
+  "description": "Nine games from the back of the computer lab. Free, no ads, no login.",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

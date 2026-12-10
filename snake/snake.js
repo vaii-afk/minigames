@@ -118,7 +118,7 @@
   function over(why) {
     mode = 'over'; overWhy = why; beep(150, 0.4, 'sawtooth', 0.06);
     const newBest = score > best; if (newBest) { best = score; FP.save('snake:best', best); $('best').textContent = best; }
-    const verdict = why === 'battery' ? 'Nobody will believe your score.' : score < 5 ? 'Your little brother says he can do better.' : score < 15 ? 'Your cousin’s score is still on this phone.' : score < 30 ? 'Good enough to show someone at lunch.' : 'Nobody at school will believe you.';
+    const verdict = why === 'battery' ? 'The battery died before anyone could see the score.' : score < 5 ? 'Your little brother says he can do better.' : score < 15 ? 'Your cousin’s score is still on this phone.' : score < 30 ? 'Good enough to show someone at lunch.' : 'Nobody at school will believe you.';
     const what = { wall: 'You hit the wall.', self: 'You ate yourself.', battery: 'The battery died.' }[why];
     setTimeout(() => FP.slip({
       title: what,

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Snake on a brick phone, free and ad-free · Free Period by antibrand</title>
-<meta name="description" content="Snake on a phone that nobody makes anymore. Your mom will call. The battery will die. No ads, no login.">
+<meta name="description" content="Snake on a phone that nobody makes anymore. The battery is on its last bar and your mom is about to call. No ads, no login.">
 <meta name="theme-color" content="#bfe3d2">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=JetBrains+Mono:wght@400;500;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/arcade.css">
 <link rel="stylesheet" href="../assets/cabinet.css">
 <style>
@@ -35,11 +35,25 @@ body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #f2fff6 0%, #bfe3d2 45%, #5
 @media (max-width: 800px) { .side .stats { justify-content: center; } }
 .side .stats b { display: block; font-family: var(--serif); font-size: 1.8rem; font-weight: 400; }
 </style>
+<!-- seo -->
+<link rel="canonical" href="https://antibrand.in/freeperiod/snake/">
+<meta property="og:site_name" content="antibrand">
+<meta property="og:title" content="Snake on a brick phone, free and ad-free">
+<meta property="og:description" content="Snake on a phone that nobody makes anymore. The battery is on its last bar and your mom is about to call. No ads, no login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://antibrand.in/freeperiod/snake/">
+<meta property="og:image" content="https://antibrand.in/freeperiod/assets/og/snake.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="../manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Snake","url":"https://antibrand.in/freeperiod/snake/","description":"Snake on a phone that nobody makes anymore. The battery is on its last bar and your mom is about to call. No ads, no login.","genre":"Arcade","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"publisher":{"@type":"Organization","@id":"https://antibrand.in/#org","name":"antibrand","url":"https://antibrand.in/"},"isPartOf":{"@type":"WebSite","name":"Free Period","url":"https://antibrand.in/freeperiod/"},"image":"https://antibrand.in/freeperiod/assets/og/snake.png","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"antibrand","item":"https://antibrand.in/"},{"@type":"ListItem","position":2,"name":"Free Period","item":"https://antibrand.in/freeperiod/"},{"@type":"ListItem","position":3,"name":"Snake","item":"https://antibrand.in/freeperiod/snake/"}]}</script>
+<!-- /seo -->
 </head>
 <body class="cab">
 <div class="fp-wrap fp-game">
   <header class="fp-top">
-    <nav class="fp-crumb" aria-label="Breadcrumb"><a href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
+    <nav class="fp-crumb" aria-label="Breadcrumb"><a class="ab-crumb" href="/">antibrand</a> / <a href="../"><b>Free Period</b></a></nav>
     <span class="fp-label">M for sound</span>
   </header>
   <div class="wrap">
@@ -56,7 +70,7 @@ body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #f2fff6 0%, #bfe3d2 45%, #5
     <div class="side">
       <p class="fp-hand">it’s your dad’s phone, technically</p>
       <h1 class="cab-title" style="--shadow: rgba(47,181,166,.5)">Snake</h1>
-      <p>Eat the dots, don’t eat yourself, don’t hit the wall. The phone is old, so the battery drains while you play and someone in the family will ring at the worst possible moment.</p>
+      <p>Eat the dots and stay off the walls. The battery drains while you play and somebody in the family always rings right when you’re on a good run.</p>
       <div class="stats"><span>Best<b id="best">0</b></span><span>Missed calls, lifetime<b id="missed">0</b></span></div>
       <button class="btn btn--teal" id="go">Play</button>
     </div>
@@ -68,6 +82,15 @@ body.cab { --bg: radial-gradient(120% 80% at 50% 0%, #f2fff6 0%, #bfe3d2 45%, #5
     <span>On a phone, swipe the screen</span>
   </div>
 </div>
+<!-- about -->
+<aside class="more" aria-label="More from Free Period">
+  <div class="more__in">
+    <p class="more__k">After Snake</p>
+    <div class="more__grid"><a class="mg mg--read" href="../guides/snake-on-the-nokia/"><span class="mg__k">Note · 3 min</span><b>Snake, the phone game that came with nothing else</b></a><a class="mg" href="../stepwell/"><b>Stepwell</b><span>Climb out before the monsoon fills it.</span></a><a class="mg" href="../elbowroom/"><b>Elbow Room</b><span>A bike race across the clouds where everyone fights.</span></a><a class="mg" href="../paddle/"><b>Paddle</b><span>Table tennis against a Coach who disputes everything.</span></a><a class="mg" href="../solitaire/"><b>Solitaire</b><span>Klondike with undo and unsolicited advice.</span></a></div>
+    <p class="more__all"><a href="../">All nine games</a> · <a href="../guides/">Guides and notes</a></p>
+  </div>
+</aside>
+<!-- /about -->
 <script src="../assets/arcade.js"></script>
 <script src="snake.js"></script>
 </body>

@@ -241,14 +241,14 @@
       for (const h of seg.hazards) {
         if (h.used || Math.abs(P.x - h.x) > 0.22) continue;
         if (h.kind === 'sheep') { h.used = true; crashPlayer(10, 'You hit a sheep. It’s still asleep.'); }
-        if (h.kind === 'hole') { h.used = true; P.slow = 0.8; sfx('poof'); say('You fell through a cloud. Briefly.'); }
+        if (h.kind === 'hole') { h.used = true; P.slow = 0.8; sfx('poof'); say('You fell through a cloud for a bit.'); }
         if (h.kind === 'pad') { h.used = true; P.air = 1.1; sfx('boing'); say('Boing.'); }
         if (h.kind === 'crater') { h.used = true; P.slow = 0.5; P.air = 0.5; sfx('boing'); }
       }
       if (Math.abs(P.x) > 1) {
         for (const s of seg.sprites) {
           if (['post', 'sign', 'mushroom', 'tree', 'rock', 'dish', 'worker'].includes(s.kind) && Math.abs(P.x - s.off) < 0.22) {
-            crashPlayer(s.kind === 'post' ? 12 : 18, s.kind === 'worker' ? 'You hit a road worker. He’s filing a complaint.' : s.kind === 'mushroom' ? 'Bonked a mushroom. It bonked back.' : 'Hit a ' + s.kind + '.');
+            crashPlayer(s.kind === 'post' ? 12 : 18, s.kind === 'worker' ? 'You hit a road worker. He’s filing a complaint.' : s.kind === 'mushroom' ? 'You bonked a mushroom and it bonked back.' : 'Hit a ' + s.kind + '.');
             break;
           }
         }
@@ -273,7 +273,7 @@
     coach: 'Rear-ended a pumpkin coach. Someone inside screamed about midnight.',
     carpet: 'Head-on with a flying carpet. It didn’t fly high enough.',
     snail: 'Hit a snail caravan. It will get there eventually. You won’t.',
-    lantern: 'A lantern wagon. You saw it coming. You literally saw it glowing.',
+    lantern: 'You hit a lantern wagon you could see glowing from a mile off.',
     rover: 'Bumped a moon rover. It sent a strongly worded message to Earth.',
     shuttle: 'Head-on with a shuttle. The shuttle is fine.',
   };
@@ -388,7 +388,7 @@
     if (r.place === 1) return ['First place.', 'Granny Morwen says she let you win.'];
     if (r.place <= 3) return [ord(r.place) + ' place.', 'Luna’s eleven viewers saw the whole thing.'];
     if (r.place <= 6) return [ord(r.place) + ' place.', 'Bramble finished behind you and had a lovely time.'];
-    return [ord(r.place) + ' place.', 'Sir Reginald finished ahead of you. In armor.'];
+    return [ord(r.place) + ' place.', 'Sir Reginald finished ahead of you, in a full suit of armor.'];
   }
   function showResults() {
     if (!results || mode !== 'results') return;

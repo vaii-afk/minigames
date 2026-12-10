@@ -189,7 +189,7 @@ def page(path, title, desc, image, extra, body, depth):
 <div class="wrap">
 {body}
   <footer class="footer">
-    <p>Made by <a class="ab-crumb" href="/">antibrand</a>. No ads and no trackers.</p>
+    <p>Made by <a class="ab-crumb" href="/">antibrand</a>. No ads and no ad trackers.</p>
     <p><a href="{up}">Back to the games</a></p>
   </footer>
 </div>
